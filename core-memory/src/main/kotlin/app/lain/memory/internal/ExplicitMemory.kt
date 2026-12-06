@@ -21,7 +21,7 @@ object ExplicitMemory {
     }
 
     private const val OPTIONS = "(?iu)"
-    private const val LEAD = "^\\s*(?:(?:hey|hi|hallo)\\s+)?(?:pim\\s*[,:]?\\s*)?(?:bitte\\s+|please\\s+)?"
+    private const val LEAD = "^\\s*(?:(?:hey|hi|hallo)\\s+)?(?:lain\\s*[,:]?\\s*)?(?:bitte\\s+|please\\s+)?"
     private const val SEP = "\\s*[,:]?\\s*"
 
     /** "Vergiss nicht, dass …" / "Don't forget …" means keep it: checked before [forget]. */
