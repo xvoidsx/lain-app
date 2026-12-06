@@ -107,7 +107,7 @@ class ReplyLanguageTest {
             )
         assertFalse(filled, Regex("""\{[a-z_]+\}""").containsMatchIn(filled))
         assertTrue(filled.startsWith("You are Lain"))
-        assertTrue(filled.contains("Now: Tuesday, 3 November 2026 (Europe/Berlin)."))
+        assertTrue(filled.contains("Now: Tuesday, November 3, 2026 (Europe/Berlin)."))
         assertTrue(filled, filled.trimEnd().endsWith("# Language\n$rule"))
         assertFalse("no German headings", filled.contains("# Sprache") || filled.contains("Du bist"))
     }

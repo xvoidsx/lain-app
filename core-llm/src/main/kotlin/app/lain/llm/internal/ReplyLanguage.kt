@@ -26,8 +26,12 @@ data class MessageLanguage(
     val nameDe: String,
     val nameEn: String,
 ) {
-    /** The prompt language that fits best: English, always. */
-    val prompt: ReplyLanguage get() = ReplyLanguage.EN
+    /**
+     * The prompt language that fits this language: German for German, English for everything
+     * else. Only used by [ReplyLanguagePolicy.detect] (speech dictation language and tests) —
+     * the answer language itself is always English (see `replyLanguage`).
+     */
+    val prompt: ReplyLanguage get() = if (tag == "de") ReplyLanguage.DE else ReplyLanguage.EN
 
     companion object {
         val GERMAN = MessageLanguage("de", "Deutsch", "German")
