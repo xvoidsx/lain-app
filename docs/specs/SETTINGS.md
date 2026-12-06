@@ -1,24 +1,24 @@
 # SETTINGS.md — all settings (DataStore keys)
 
-Level 1 = visible directly; level 2 = under "Erweitert / Advanced".
+Level 1 = visible directly; level 2 = under "Advanced".
 
 | Group | key | type | default | level |
 |---|---|---|---|---|
-| General | app_language | system/de/en | en (first launch; system per-app locale after a choice) | 1 |
-| | answer_language | auto/de/en | en | 1 |
+| General | app_language | system/en | en (first launch; system per-app locale after a choice) | 1 |
+| | answer_language | auto/en | en | 1 |
 | | theme | system/light/dark | system | 1 |
 | | font_scale_extra | 1.0–1.4 | 1.0 | 1 |
 | | readable_font | bool | false | 1 |
 | | show_pim | bool | true | 1 |
 | | pim_avatar_in_chat | bool | true | 2 |
 | | reduce_motion | bool | false | 2 |
-| | haptics | off/subtle/normal/strong | subtle (T-096, docs/design/HAPTICS.md) | 2 |
-| | app_icon | three_d/flat (launcher icon "Pim im Wald", activity-alias; kept on reset) | three_d (T-103, docs/design/ICON.md) | 1 |
+| | haptics | off/subtle/normal/strong | subtle | 2 |
+| | app_icon | three_d/flat (launcher icon, activity-alias; kept on reset) | three_d | 1 |
 | | start_screen | chat/home | chat | 2 |
 | Model | brain_model_id | string | lfm3-1.7b-qad-q4_0 | 1 |
 | | answer_mode | fast/thorough/auto | auto | 1 |
 | | prompt_variant | full/short | full | 2 |
-| | temperature, top_k, top_p, min_p, repeat_penalty | numbers | LLM.md §6 | 2 |
+| | temperature, top_k, top_p, min_p, repeat_penalty | numbers | defaults (see the developer settings) | 2 |
 | | max_tokens | int | 1024 | 2 |
 | | context_size | 4096…32768 | 8192 (4096 if RAM<6) | 2 |
 | | threads | int | auto (big cores) | 2 |
@@ -32,10 +32,10 @@ Level 1 = visible directly; level 2 = under "Erweitert / Advanced".
 | Internet | offline_mode | bool | false | 1 |
 | | web_search | on/ask/off (built 0.1.4: Settings → Privacy) | on | 1 |
 | | weather_location | bool (0.1.4: last known rough location for weather without a place; asks for the permission) | false | 1 |
-| | source_icons | bool (0.1.6.1, „Quellen-Bilder“: site icons at the source chips, through the gate as `IMAGES`; off = first letter only) | true | 1 |
+| | source_icons | bool (0.1.6.1: site icons at the source chips, through the gate as `IMAGES`; off = first letter only) | true | 1 |
 | | searxng_url | url? | null | 2 |
 | | ddg_enabled | bool | true (marked experimental) | 2 |
-| | search_region | de-de/us-en/auto | auto | 2 |
+| | search_region | us-en/auto | auto | 2 |
 | | read_full_pages | bool | true | 2 |
 | | network_log_detail | bool | false | 2 |
 | News | news_mode | standard/standard_plus_own/own_only | standard | 1 |

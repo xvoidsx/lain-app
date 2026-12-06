@@ -453,11 +453,12 @@ class MainActivity : FragmentActivity() {
     }
 
     /** 2f: onboarding language step sets the app language (Android 13+) and the answer language. */
-    private fun pickLanguage(tag: String) {
+    /** English only: the onboarding language step picks English, and so does this. */
+    private fun pickLanguage() {
         lifecycleScope.launch {
-            settingsRepository.setAnswerLanguage(if (tag == "de") AnswerLanguage.DE else AnswerLanguage.EN)
+            settingsRepository.setAnswerLanguage(AnswerLanguage.EN)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                getSystemService(LocaleManager::class.java)?.applicationLocales = LocaleList.forLanguageTags(tag)
+                getSystemService(LocaleManager::class.java)?.applicationLocales = LocaleList.forLanguageTags("en")
             }
         }
     }
@@ -597,7 +598,7 @@ class MainActivity : FragmentActivity() {
                             OnboardingScreen(
                                 models = models,
                                 onDone = { installed = brainPicking.anyInstalled() },
-                                onLanguage = { tag -> pickLanguage(tag) },
+                                onLanguage = { pickLanguage() },
                                 iconFlat = settings.appIcon == AppIcon.FLAT,
                                 onIconFlat = { flat ->
                                     lifecycleScope.launch {
@@ -718,7 +719,6 @@ class MainActivity : FragmentActivity() {
                                             NewsParts(newsRepository, networkGate, llm, newsPrefs, briefingStore),
                                             modelPath = brainPath,
                                             contextSize = { DevTuning.contextSize(host.settings.dev) },
-                                            lang = { host.toolLanguage() },
                                         )
                                     }
                                 NewsScreen(

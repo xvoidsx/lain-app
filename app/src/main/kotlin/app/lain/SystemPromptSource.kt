@@ -15,23 +15,23 @@ import java.time.ZonedDateTime
 import java.util.Locale
 
 /**
- * Fills `assets/prompts/system_full.<de|en>.txt` for each turn (LLM.md §9). The prompt is written in the
- * language Lain should answer in (German setting, or "Automatisch" on a German phone) and ends with the
- * language rule; [turnHint] names the language of the next answer right before it is generated.
+ * Fills `assets/prompts/system_full.en.txt` for each turn (see `prompts/README.md`). The prompt is
+ * always the English one and ends with the language rule; [turnHint] names the language of the
+ * next answer right before it is generated.
  */
 class SystemPromptSource(
     private val context: Context,
     private val settings: () -> HainSettings = { HainSettings() },
     /**
-     * T-262: kept facts that describe the user in one value ("wohnt in Köln", "heißt Mia"), for
-     * "Über den Nutzer"; the home place also fills "Ort". Empty while the memory is off or in a private chat.
+     * T-262: kept facts that describe the user in one value ("lives in Mena", "is called Mia"), for
+     * "About the user"; the home place also fills "Place". Empty while the memory is off or in a private chat.
      */
     private val profile: () -> List<String> = { emptyList() },
 ) {
     private val templates = mutableMapOf<ReplyLanguage, String>()
     private val toolTexts = mutableMapOf<ReplyLanguage, PromptTemplates>()
 
-    /** Tool rules, examples and the turn nudge from `assets/prompts/tools.<de|en>.txt` (4d, T-184). */
+    /** Tool rules, examples and the turn nudge from `assets/prompts/tools.en.txt` (4d, T-184). */
     private fun tools(language: ReplyLanguage): PromptTemplates =
         toolTexts.getOrPut(language) {
             PromptTemplates.parse(
@@ -77,10 +77,7 @@ class SystemPromptSource(
         return SystemPromptFiller.fill(template(language), vars)
     }
 
-    /**
-     * "Antworte auf Türkisch." / "Answer in Turkish." for the next answer: the language of the newest
-     * clear user message in [userMessages] (oldest first), in the prompt's own language.
-     */
+    /** "Answer in English." for the next answer, in the prompt's own language. */
     fun turnHint(userMessages: List<String>): String {
         val current = settings()
         val device = deviceLocale()
@@ -90,7 +87,7 @@ class SystemPromptSource(
         // T-088: the clock lives here, right before the answer, and no longer in the system prompt:
         // so the system prompt and the tool list stay the same all day and stay in the brain's memory
         // (before, every half hour about 630 tokens were read again, ~3.6 s on Oskar's phone).
-        val hint = clockLine(prompt) + " " + ReplyLanguagePolicy.turnHint(prompt, target)
+        val hint = clockLine() + " " + ReplyLanguagePolicy.turnHint(prompt, target)
         // Host test 03.11.: without this nudge right before the answer the brain answered
         // "Wer war Ada Lovelace?" from memory in a long chat; with it, it calls the tool again.
         if (current.offlineMode) return hint
@@ -98,8 +95,8 @@ class SystemPromptSource(
         return if (nudge.isBlank()) hint else "$hint $nudge"
     }
 
-    /** "Uhrzeit: 21:07." / "Time: 21:07." in the prompt's language. */
-    private fun clockLine(language: ReplyLanguage): String {
+    /** "Time: 21:07." in the prompt's language. */
+    private fun clockLine(): String {
         val time =
             java.time.LocalTime
                 .now()
@@ -107,24 +104,20 @@ class SystemPromptSource(
                     java.time.format.DateTimeFormatter
                         .ofPattern("HH:mm"),
                 )
-        return if (language == ReplyLanguage.DE) "Uhrzeit: $time." else "Time: $time."
+        return "Time: $time."
     }
 
     private fun instructions(
         language: ReplyLanguage,
         current: HainSettings,
-    ): String {
-        val german = language == ReplyLanguage.DE
-        return buildList {
+    ): String =
+        buildList {
             add(tools(language).toolRules(current.offlineMode))
             if (current.aboutMe.isNotBlank()) {
-                val label = if (german) "Der Nutzer über sich: " else "The user about themselves: "
-                add(label + current.aboutMe.trim())
+                add("The user about themselves: " + current.aboutMe.trim())
             }
             if (current.style.isNotBlank()) {
-                val label = if (german) "So will der Nutzer Antworten: " else "How the user wants answers: "
-                add(label + current.style.trim())
+                add("How the user wants answers: " + current.style.trim())
             }
         }.joinToString("\n")
-    }
 }

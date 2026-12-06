@@ -18,12 +18,12 @@ import java.time.ZonedDateTime
 /** T-072: the `news` tool — matching, at most 8 lines, the line format, card data and no-hit answer. */
 class NewsToolTest {
     private val now = Instant.parse("2026-11-04T16:30:00Z").toEpochMilli()
-    private val ctx = ToolContext("de", ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), BERLIN), offline = false)
+    private val ctx = ToolContext("en", ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), BERLIN), offline = false)
     private val feeds =
         listOf(
-            NewsFeed("tagesschau", "tagesschau", "https://www.tagesschau.de/index~rss2.xml", "de"),
-            NewsFeed("jungewelt", "junge Welt", "https://www.jungewelt.de/feeds/newsticker.rss", "de"),
             NewsFeed("bbc", "BBC News", "https://feeds.bbci.co.uk/news/rss.xml", "en"),
+            NewsFeed("guardian", "The Guardian", "https://www.theguardian.com/world/rss", "en"),
+            NewsFeed("npr", "NPR", "https://feeds.npr.org/1001/rss.xml", "en"),
         )
 
     private fun tool(
@@ -40,7 +40,7 @@ class NewsToolTest {
         title: String,
         minutesAgo: Long,
         summary: String = "",
-        lang: String = "de",
+        lang: String = "en",
     ) = NewsItem(
         feedId = feed,
         source = feeds.first { it.id == feed }.name,
@@ -55,50 +55,50 @@ class NewsToolTest {
 
     @Test fun linesHaveSourceTitleTeaserAndLocalDate() =
         runTest {
-            val ford = item("jungewelt", "Streik bei Ford", 30, "Beschäftigte legen die Arbeit nieder.")
+            val ford = item("guardian", "Ford strike", 30, "Workers stop work.")
             // T-077: only an article the reading view found cut off carries the mark
-            val result = tool(listOf(ford), locked = setOf(ford.link!!)).run(mapOf("query" to "Streik"), ctx)
+            val result = tool(listOf(ford), locked = setOf(ford.link!!)).run(mapOf("query" to "strike"), ctx)
             assertNull(result.error)
             assertEquals(
-                "[1] junge Welt – Streik bei Ford – Beschäftigte legen die Arbeit nieder. – 2026-11-04 17:00",
+                "[1] The Guardian – Ford strike – Workers stop work. – 2026-11-04 17:00",
                 result.forModel,
             )
-            assertEquals("Streik", result.label)
-            assertEquals("junge Welt: Streik bei Ford", result.sources.single().title)
+            assertEquals("strike", result.label)
+            assertEquals("The Guardian: Ford strike", result.sources.single().title)
             assertTrue(result.news.single().paywall)
-            val free = tool(listOf(ford)).run(mapOf("query" to "Streik"), ctx)
+            val free = tool(listOf(ford)).run(mapOf("query" to "strike"), ctx)
             assertFalse(free.news.single().paywall)
         }
 
     @Test fun atMostEightHeadlinesNewestFirstWithoutQuery() =
         runTest {
-            val items = (1..12).map { item("tagesschau", "Meldung $it", it.toLong()) }
+            val items = (1..12).map { item("bbc", "Headline $it", it.toLong()) }
             val result = tool(items).run(emptyMap(), ctx)
             val lines = result.forModel.lines()
             assertEquals(8, lines.size)
-            assertTrue(lines.first().startsWith("[1] tagesschau – Meldung 1 –"))
+            assertTrue(lines.first().startsWith("[1] BBC News – Headline 1 –"))
             assertEquals(8, result.news.size)
         }
 
     @Test fun teaserIsCutTo200Chars() =
         runTest {
             val long = "a".repeat(400)
-            val result = tool(listOf(item("tagesschau", "Lang", 5, long))).run(emptyMap(), ctx)
+            val result = tool(listOf(item("bbc", "Long", 5, long))).run(emptyMap(), ctx)
             assertTrue(result.forModel.contains("a".repeat(NewsTool.TEASER_CHARS) + " – "))
             assertFalse(result.forModel.contains("a".repeat(NewsTool.TEASER_CHARS + 1)))
         }
 
     @Test fun languageFilter() =
         runTest {
-            val bayern = item("tagesschau", "Wahl in Bayern", 5)
+            val german = item("guardian", "Wahl in Bayern", 5, lang = "de")
             val bavaria = item("bbc", "Election in Bavaria", 5, lang = "en")
-            val result = tool(listOf(bayern, bavaria)).run(mapOf("lang" to "en"), ctx)
+            val result = tool(listOf(german, bavaria)).run(mapOf("lang" to "en"), ctx)
             assertEquals(listOf("Election in Bavaria"), result.news.map { it.title })
         }
 
     @Test fun noHitIsNotFound() =
         runTest {
-            val result = tool(listOf(item("tagesschau", "Wetter", 5))).run(mapOf("query" to "Raumfahrt"), ctx)
+            val result = tool(listOf(item("bbc", "Weather", 5))).run(mapOf("query" to "spaceflight"), ctx)
             assertEquals("not_found", result.error)
         }
 

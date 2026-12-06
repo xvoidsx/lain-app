@@ -82,7 +82,6 @@ fun newsScreenModel(
     parts: NewsParts,
     modelPath: () -> String?,
     contextSize: () -> Int,
-    lang: () -> String,
 ): NewsViewModel {
     val brain = NewsBrain(parts.llm, modelPath, contextSize)
     val quick = NewsBrain(parts.llm, modelPath, contextSize, onlyWhenLoaded = true)
@@ -92,6 +91,5 @@ fun newsScreenModel(
         asker = ArticleAsk(brain, contextSize),
         briefings = BriefingMaker(parts.briefings, brain = brain, quickBrain = quick),
         prefsStore = parts.prefs,
-        lang = lang,
     )
 }

@@ -1,7 +1,5 @@
 # TOOLS.md — tool router, network gate, all tools
 
-Research: `docs/concept/research/keyless_search.md`.
-
 ## 0. Bestandsaufnahme (4d, 04.11.2026)
 
 Alle Werkzeuge in `core-tools` (Stand `main` + #27/4c), so wie das Gehirn sie vor 4d sah. Zeit und Datum
@@ -57,7 +55,7 @@ Descriptions short (small model). English, the model answers in user language an
 | `navigate` | `destination`, `mode?` (walk/drive/bike/transit) | `geo:` / `google.navigation:` fallback to `geo:0,0?q=` | ConfirmCard |
 | `remember` | `fact` | MemoryStore | MemoryChip |
 | `recall` | `query` | MemoryStore search | – |
-| `search_documents` | `query` | DocStore (DOCS_OCR.md) | SourcesCard |
+| `search_documents` | `query` | DocStore | SourcesCard |
 
 Intent tools **never fire directly**: they return a ConfirmCard; the user taps "Stellen / Set". (Setting `confirm_actions` default true; if false, fire immediately after card shows 3 s undo.) As built in 4b: see §3c. **0.1.4 (3b-2 + 4b-2):** `set_alarm` takes `days` ("Mo-Fr", "täglich", "montags und donnerstags", "Mon,Wed", ISO 1–7) → `AlarmClock.EXTRA_DAYS` (Calendar numbers, Sunday = 1); `confirm_actions` false = the card counts down 3 s with "Rückgängig", then starts (only for an answer written just now); after a prepared action the answer's "eingestellt / is set" becomes "vorbereitet / prepared" (`ActionWording`).
 

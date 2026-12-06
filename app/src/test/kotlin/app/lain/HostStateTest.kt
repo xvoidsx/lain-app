@@ -29,7 +29,8 @@ class HostStateTest {
         first.systemLanguage = "de"
         first.settings = HainSettings(answerLanguage = AnswerLanguage.AUTO)
         val lang: () -> String = { first.toolLanguage() }
-        assertEquals("de", lang())
+        // English only: "Automatisch" resolves to English, whatever the phone says
+        assertEquals("en", lang())
         // … the phone is turned, the new activity writes the newest settings
         val second = hostOf(store)
         second.settings = HainSettings(answerLanguage = AnswerLanguage.EN)
@@ -52,9 +53,10 @@ class HostStateTest {
 
     @Test
     fun toolLanguageFollowsTheAnswerLanguage() {
-        assertEquals("de", HostState.toolLanguage(AnswerLanguage.DE, "en"))
+        // English only: every setting resolves to "en", including a stored German one
+        assertEquals("en", HostState.toolLanguage(AnswerLanguage.DE, "en"))
         assertEquals("en", HostState.toolLanguage(AnswerLanguage.EN, "de"))
-        assertEquals("de", HostState.toolLanguage(AnswerLanguage.AUTO, "de"))
+        assertEquals("en", HostState.toolLanguage(AnswerLanguage.AUTO, "de"))
         assertEquals("en", HostState.toolLanguage(AnswerLanguage.AUTO, "fr"))
         assertEquals("en", HostState.toolLanguage(AnswerLanguage.AUTO, ""))
     }

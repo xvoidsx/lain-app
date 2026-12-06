@@ -83,7 +83,7 @@ class EmptyAnswerTest {
         runTest {
             val llm = ScriptedLlm(listOf("") to StopReason.END, listOf(" ") to StopReason.END)
             val last = engine(llm.fake).respond(user("hm"), AnswerMode.AUTO).toList().last() as TurnUpdate.Finished
-            assertEquals(ChatEngine.emptyAnswer("de"), last.output.text)
+            assertEquals(ChatEngine.emptyAnswer(), last.output.text)
         }
 
     private companion object {

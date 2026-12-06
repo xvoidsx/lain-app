@@ -19,15 +19,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.lain.feature.onboarding.R
 import app.lain.ui.components.HainButton
-import app.lain.ui.components.HainButtonStyle
 import app.lain.ui.pim.LivePim
 import app.lain.ui.pim.PimState
 import app.lain.ui.theme.LocalHainColors
 import app.lain.ui.theme.LocalHainSpacing
 import app.lain.ui.theme.LocalHainTypography
 
-/** Language Lain can speak, as a BCP-47 tag ("de", "en"). */
-const val LANGUAGE_DE = "de"
+/** The language Lain speaks: English only (BCP-47 tag "en"). */
 const val LANGUAGE_EN = "en"
 
 /** 2f (T-055): first screen of the onboarding. One tap sets the app and answer language. */
@@ -62,7 +60,5 @@ fun LanguageStep(
         )
         Spacer(Modifier.height(spacing.xl))
         HainButton("English", { onPick(LANGUAGE_EN) }, Modifier.fillMaxWidth())
-        Spacer(Modifier.height(spacing.md))
-        HainButton("Deutsch", { onPick(LANGUAGE_DE) }, Modifier.fillMaxWidth(), HainButtonStyle.SECONDARY)
     }
 }

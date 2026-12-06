@@ -73,7 +73,6 @@ class NewsViewModel(
     private val asker: ArticleAsk? = null,
     private val briefings: BriefingMaker? = null,
     private val prefsStore: NewsPrefsStore = MemoryNewsPrefs(),
-    private val lang: () -> String = { "de" },
     scope: CoroutineScope? = null,
 ) : ViewModel() {
     private data class Local(
@@ -199,7 +198,7 @@ class NewsViewModel(
         local.update { it.copy(ask = AskState(q)) }
         askJob =
             work.launch {
-                val result = asker.ask(article, q, lang())
+                val result = asker.ask(article, q)
                 local.update { l -> if (l.ask?.question == q) l.copy(ask = AskState(q, result)) else l }
             }
     }
@@ -215,7 +214,7 @@ class NewsViewModel(
         val article = (l.open?.result as? ReaderResult.Ready)?.article ?: return null
         val ask = l.ask ?: return null
         val answer = (ask.result as? AskResult.Answer)?.text ?: return null
-        return ArticleAsk.chatHandOff(article, ask.question, answer, lang())
+        return ArticleAsk.chatHandOff(article, ask.question, answer)
     }
 
     // ── briefing (T-079) ──────────────────────────────────────────────────────
@@ -256,7 +255,7 @@ class NewsViewModel(
             return
         }
         local.update { it.copy(briefing = it.briefing.copy(making = true)) }
-        val made = runCatching { maker.today(items, lang(), force = force, onStep = ::setStep) }.getOrNull()
+        val made = runCatching { maker.today(items, force = force, onStep = ::setStep) }.getOrNull()
         local.update { l ->
             l.copy(briefing = l.briefing.copy(briefing = made ?: l.briefing.briefing, making = false, step = null))
         }

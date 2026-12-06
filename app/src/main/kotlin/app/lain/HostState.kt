@@ -32,15 +32,14 @@ class HostState : ViewModel() {
     fun toolLanguage(): String = toolLanguage(settings.answerLanguage, systemLanguage)
 
     companion object {
-        /** The answer language, or the phone's on "Automatisch" (German only for a German phone). */
+        /**
+         * English only: the tool language is always "en" — "Automatisch" resolves to English and a
+         * stored German setting resolves to English too. The parameters stay so call sites are stable.
+         */
+        @Suppress("UnusedParameter", "UNUSED_PARAMETER")
         fun toolLanguage(
             answerLanguage: AnswerLanguage,
             systemLanguage: String,
-        ): String =
-            when (answerLanguage) {
-                AnswerLanguage.DE -> "de"
-                AnswerLanguage.EN -> "en"
-                AnswerLanguage.AUTO -> if (systemLanguage == "de") "de" else "en"
-            }
+        ): String = "en"
     }
 }

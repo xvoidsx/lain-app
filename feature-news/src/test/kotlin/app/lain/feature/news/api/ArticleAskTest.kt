@@ -61,32 +61,31 @@ class ArticleAskTest {
             var sent = ""
             val small = 2048
             val ask =
-                ArticleAsk(BrainCall { _, user -> "<think>hm</think> Es geht um den Haushalt.".also { sent = user } }) {
+                ArticleAsk(BrainCall { _, user -> "<think>hm</think> It is about the budget.".also { sent = user } }) {
                     small
                 }
-            val result = ask.ask(article(400), "  Worum geht es?  ", "de")
-            assertEquals(AskResult.Answer("Es geht um den Haushalt."), result)
+            val result = ask.ask(article(400), "  What is it about?  ")
+            assertEquals(AskResult.Answer("It is about the budget."), result)
             val articlePart = sent.substringAfter("\n\n").substringBefore("\n\n---\n")
             assertTrue(articlePart.length <= ArticleAsk.budgetChars(small) + 2)
-            assertTrue(sent.endsWith("Worum geht es?"))
+            assertTrue(sent.endsWith("What is it about?"))
         }
 
     @Test fun noBrainEmptyQuestionAndErrorsAreSaidPlainly() =
         runTest {
-            assertEquals(AskResult.NoBrain, ArticleAsk(BrainCall { _, _ -> null }).ask(article(2), "Was?", "de"))
-            assertEquals(AskResult.Failed, ArticleAsk(BrainCall { _, _ -> "x" }).ask(article(2), "   ", "de"))
+            assertEquals(AskResult.NoBrain, ArticleAsk(BrainCall { _, _ -> null }).ask(article(2), "What?"))
+            assertEquals(AskResult.Failed, ArticleAsk(BrainCall { _, _ -> "x" }).ask(article(2), "   "))
             val broken = ArticleAsk(BrainCall { _, _ -> error("brain crashed") })
-            assertEquals(AskResult.Failed, broken.ask(article(2), "Was?", "de"))
+            assertEquals(AskResult.Failed, broken.ask(article(2), "What?"))
             val onlyThinking = ArticleAsk(BrainCall { _, _ -> "<think>…</think>" })
-            assertEquals(AskResult.Failed, onlyThinking.ask(article(2), "Was?", "en"))
+            assertEquals(AskResult.Failed, onlyThinking.ask(article(2), "What?"))
         }
 
-    @Test fun promptAndHandOffInTheUsersLanguage() {
-        assertTrue(ArticleAsk.systemPrompt("de").contains("Antworte auf Deutsch"))
-        assertTrue(ArticleAsk.systemPrompt("en").contains("Answer in English"))
-        val handOff = ArticleAsk.chatHandOff(article(1), "Worum geht es?", "Um den Haushalt.", "de")
+    @Test fun promptAndHandOffAreEnglish() {
+        assertTrue(ArticleAsk.systemPrompt().contains("Answer in English"))
+        val handOff = ArticleAsk.chatHandOff(article(1), "What is it about?", "It is about the budget.")
         assertTrue(handOff.contains("https://example.org/haushalt"))
-        assertTrue(handOff.contains("Ich habe gefragt: Worum geht es?"))
-        assertTrue(handOff.contains("Du hast geantwortet: Um den Haushalt."))
+        assertTrue(handOff.contains("I asked: What is it about?"))
+        assertTrue(handOff.contains("You answered: It is about the budget."))
     }
 }

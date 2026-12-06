@@ -20,7 +20,7 @@ val LocalHainSpacing = staticCompositionLocalOf { StandardHainSpacing }
  * never import a Material theme.
  *
  * @param darkTheme     dark palette (follows the system by default)
- * @param highLegibility "Gut lesbar" setting → Atkinson Hyperlegible type
+ * @param highLegibility "Easy to read" setting → Atkinson Hyperlegible type
  * The look is always Lichtung (docs/design/STYLE_OPTIONS.md).
  */
 @Composable

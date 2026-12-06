@@ -9,13 +9,11 @@ import org.junit.Test
 class ResearchPromptTest {
     @Test
     fun finalAndThoroughLinesAskForADirectAnswerWithoutMetaTalk() {
-        listOf("de", "en").forEach { lang ->
-            val final = ChatEngine.finalHint(lang)
-            val thorough = ChatEngine.researchHint(AnswerMode.THOROUGH, lang).orEmpty()
-            assertTrue(final.contains("[1]"))
-            assertTrue(final.contains("direkt") || final.contains("directly"))
-            listOf("nenne Widersprüche", "sag, wenn Quellen", "point out contradictions", "say when sources")
-                .forEach { assertFalse(it, final.contains(it) || thorough.contains(it)) }
-        }
+        val final = ChatEngine.finalHint()
+        val thorough = ChatEngine.researchHint(AnswerMode.THOROUGH).orEmpty()
+        assertTrue(final.contains("[1]"))
+        assertTrue(final.contains("directly"))
+        listOf("point out contradictions", "say when sources")
+            .forEach { assertFalse(it, final.contains(it) || thorough.contains(it)) }
     }
 }

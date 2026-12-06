@@ -56,7 +56,7 @@ object HainType {
             tracking = 0.1.sp,
         )
 
-    /** "Gut lesbar" option: Atkinson Hyperlegible, same sizes, bolder headings. */
+    /** "Easy to read" option: Atkinson Hyperlegible, same sizes, bolder headings. */
     fun atkinson(): HainTypography =
         scale(
             family = AtkinsonFamily,

@@ -136,14 +136,10 @@ data class HainSettings(
     val blockScreenshots: Boolean = false,
 ) {
     /** Text for the "user instructions" slot of the system prompt; empty if nothing is set. */
-    fun customInstructions(deviceLanguage: String = "English"): String =
+    fun customInstructions(): String =
         buildList {
-            when (answerLanguage) {
-                AnswerLanguage.DE -> add("Always answer in German.")
-                AnswerLanguage.EN -> add("Always answer in English.")
-                AnswerLanguage.AUTO ->
-                    add("Answer in the language the user writes in. If unsure, answer in $deviceLanguage.")
-            }
+            // English only: "Automatisch" resolves to English, and so does a stored German setting.
+            add("Always answer in English.")
             if (aboutMe.isNotBlank()) add("About the user: ${aboutMe.trim()}")
             if (style.isNotBlank()) add("How the user wants answers: ${style.trim()}")
         }.joinToString("\n")

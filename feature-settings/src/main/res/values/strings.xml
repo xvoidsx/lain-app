@@ -12,7 +12,6 @@
     <string name="settings_group_answers">Answers &amp; you</string>
     <string name="settings_answer_language">Answer language</string>
     <string name="settings_lang_auto">Automatic</string>
-    <string name="settings_lang_de">Deutsch</string>
     <string name="settings_lang_en">English</string>
     <string name="settings_answer_mode">Answer style</string>
     <string name="settings_mode_auto">Automatic</string>
@@ -81,7 +80,7 @@
     <string name="settings_reduce_motion">Reduce motion</string>
     <string name="settings_reduce_motion_hint">Lain and the effects stay calm.</string>
     <string name="settings_privacy_text">Everything stays on your phone, your chats are locked with a key that never leaves it. Lain has no tracking.</string>
-    <string name="settings_about_text">Lain is a small helper that thinks on your phone, without the cloud. Lain keeps you company. Lain is free and open source (GPL-3.0).</string>
+    <string name="settings_about_text">Lain is a small helper that thinks on your phone, without the cloud. Lain keeps you company. Lain is free and open source (GPL-3.0). A fork of Hain by Oskar.</string>
     <string name="settings_web_search">Web search</string>
     <string name="settings_web_search_on">On</string>
     <string name="settings_web_search_ask">Ask first</string>

@@ -41,7 +41,7 @@ class ReplyLanguageTest {
     fun unclearMessagesAreLeftToTheDevice() {
         listOf("Hi", "ok", "Photosynthese", "", "123").forEach { assertNull(it, ReplyLanguagePolicy.detect(it)) }
         assertEquals(
-            ReplyLanguage.DE,
+            ReplyLanguage.EN,
             ReplyLanguagePolicy.replyLanguage(AnswerLanguage.AUTO, listOf("Hi"), MessageLanguage.GERMAN).prompt,
         )
         assertEquals(
@@ -52,8 +52,9 @@ class ReplyLanguageTest {
 
     @Test
     fun fixedSettingWinsOverTheMessage() {
+        // English only: every setting answers in English, whatever the message says
         assertEquals(
-            ReplyLanguage.DE,
+            ReplyLanguage.EN,
             target(AnswerLanguage.DE, "How are you?", MessageLanguage.ENGLISH),
         )
         assertEquals(
@@ -68,12 +69,12 @@ class ReplyLanguageTest {
 
     @Test
     fun promptLanguageFollowsSettingThenDevice() {
-        assertEquals(ReplyLanguage.DE, ReplyLanguagePolicy.promptLanguage(AnswerLanguage.AUTO, ReplyLanguage.DE))
+        assertEquals(ReplyLanguage.EN, ReplyLanguagePolicy.promptLanguage(AnswerLanguage.AUTO, ReplyLanguage.DE))
         assertEquals(ReplyLanguage.EN, ReplyLanguagePolicy.promptLanguage(AnswerLanguage.AUTO, ReplyLanguage.EN))
-        assertEquals(ReplyLanguage.DE, ReplyLanguagePolicy.promptLanguage(AnswerLanguage.DE, ReplyLanguage.EN))
+        assertEquals(ReplyLanguage.EN, ReplyLanguagePolicy.promptLanguage(AnswerLanguage.DE, ReplyLanguage.EN))
         assertEquals(ReplyLanguage.EN, ReplyLanguagePolicy.promptLanguage(AnswerLanguage.EN, ReplyLanguage.DE))
-        assertEquals(ReplyLanguage.DE, ReplyLanguage.fromLocale(Locale.GERMANY))
-        assertEquals(ReplyLanguage.DE, ReplyLanguage.fromLocale(Locale.forLanguageTag("de-AT")))
+        assertEquals(ReplyLanguage.EN, ReplyLanguage.fromLocale(Locale.GERMANY))
+        assertEquals(ReplyLanguage.EN, ReplyLanguage.fromLocale(Locale.forLanguageTag("de-AT")))
         assertEquals(ReplyLanguage.EN, ReplyLanguage.fromLocale(Locale.FRANCE))
     }
 
@@ -92,23 +93,23 @@ class ReplyLanguageTest {
     }
 
     @Test
-    fun germanPromptIsGermanAndEndsWithTheLanguageRule() {
+    fun englishPromptIsEnglishAndEndsWithTheLanguageRule() {
         val file =
             generateSequence(File("").absoluteFile) { it.parentFile }
-                .map { File(it, "prompts/system_full.de.txt") }
+                .map { File(it, "prompts/system_full.en.txt") }
                 .first { it.exists() }
         val now = ZonedDateTime.of(2026, 11, 3, 7, 0, 0, 0, ZoneId.of("Europe/Berlin"))
-        val rule = ReplyLanguagePolicy.rule(ReplyLanguage.DE, AnswerLanguage.DE)
+        val rule = ReplyLanguagePolicy.rule(ReplyLanguage.EN, AnswerLanguage.EN)
         val filled =
             SystemPromptFiller.fill(
                 file.readText(),
-                SystemPromptVars.of(now, Locale.GERMANY, "DE").copy(languageRule = rule),
+                SystemPromptVars.of(now, Locale.ENGLISH, "DE").copy(languageRule = rule),
             )
         assertFalse(filled, Regex("""\{[a-z_]+\}""").containsMatchIn(filled))
-        assertTrue(filled.startsWith("Du bist Lain"))
-        assertTrue(filled.contains("Jetzt: Dienstag, 3. November 2026 (Europe/Berlin)."))
-        assertTrue(filled, filled.trimEnd().endsWith("# Sprache\n$rule"))
-        assertFalse("no English headings", filled.contains("# Context") || filled.contains("You are"))
+        assertTrue(filled.startsWith("You are Lain"))
+        assertTrue(filled.contains("Now: Tuesday, 3 November 2026 (Europe/Berlin)."))
+        assertTrue(filled, filled.trimEnd().endsWith("# Language\n$rule"))
+        assertFalse("no German headings", filled.contains("# Sprache") || filled.contains("Du bist"))
     }
 
     @Test
@@ -132,14 +133,15 @@ class ReplyLanguageTest {
 
     @Test
     fun shortMessagesKeepTheLanguageOfTheChat() {
+        // English only: "Automatisch" resolves to English, even after a French message
         val target =
             ReplyLanguagePolicy.replyLanguage(
                 AnswerLanguage.AUTO,
                 listOf("Salut, comment ça va ?", "ok"),
                 MessageLanguage.GERMAN,
             )
-        assertEquals("fr", target.tag)
-        assertEquals("Französisch", target.nameDe)
+        assertEquals("en", target.tag)
+        assertEquals("English", target.nameEn)
         assertEquals("fr", MessageLanguage.fromLocale(Locale.FRANCE).tag)
         assertEquals("French", MessageLanguage.fromLocale(Locale.FRANCE).nameEn)
     }

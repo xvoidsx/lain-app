@@ -57,7 +57,6 @@ class NewsViewModelTest {
             reader = ArticleReader(gate, Dispatchers.Unconfined),
             asker = ArticleAsk(brain),
             briefings = BriefingMaker(MemoryBriefingStore(), brain = null, clock = { now }),
-            lang = { "de" },
             scope = scope,
         )
     }

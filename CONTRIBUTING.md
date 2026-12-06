@@ -1,63 +1,40 @@
-# Contributing to Hain
+# Contributing to Lain
 
-Thanks for wanting to help! Hain is a small project in early development, so every bug report and idea counts.
+Thanks for wanting to help! Lain is a small project in early development, so every bug report and idea counts.
 
-*Deutsch weiter unten.*
+## Try it first
 
-## Ways to help
+The fastest way to help is to run the app: grab the latest APK from
+[Releases](https://github.com/xvoidsx/lain-app/releases), use it on your phone, and report what breaks or feels wrong as an issue. Bugs, rough edges and ideas are all welcome.
 
-1. **Test it.** Install the [test APK](https://github.com/xvoidsx/lain-app/releases) and use it like a normal app.
-2. **Report bugs.** Open an [issue](https://github.com/xvoidsx/lain-app/issues) with: what you did, what happened, what you expected, your phone model and Android version, and a screenshot if possible.
-3. **Suggest ideas.** Also as an issue. Explain the problem you want solved, not only the solution.
-4. **Translate.** All texts live in `values/strings.xml` (English) and `values-de/strings.xml` (German) in each module. New languages are welcome.
-5. **Write code.** See below.
+## Code
 
-## Writing code
-
-- Read **[AGENTS.md](AGENTS.md)** first. It explains the structure, the rules and what is being worked on. This applies to humans and AI coding agents.
-- Pick a task from [docs/workflow/TASKS.md](docs/workflow/TASKS.md), or comment on an issue that you want to take it.
-- One task per pull request, one commit per task: `T-XXX: Short title`.
-- Before you open the PR, run:
-
+- Read `AGENTS.md` first — it is the project's working guide.
+- One task per pull request, one commit per task.
+- Before you open a PR, run the checks:
   ```bash
   ./gradlew ktlintFormat
   ./gradlew --continue assembleDebug testDebugUnitTest ktlintCheck detekt
   python3 tools/check_strings.py
   ```
+- All user-visible strings go in `strings.xml`, in English. No hard-coded text in Kotlin.
 
-- Every visible text needs an English and a German version, in plain language (German uses "du").
-- Update the docs in the same PR: `README.md` (feature status), `docs/workflow/TASKS.md`, `STATUS.md`, `HANDOFF_LOG.md`.
+## Privacy rules
 
-## Rules that keep Hain private
+Lain is private by design, and contributions must keep it that way:
 
-- No telemetry, analytics, ads, Google Play Services or Firebase.
-- Every internet request goes through `NetworkGate` and must be visible to the user.
-- Actions that leave the phone (sending, booking, deleting) always ask the user first.
-- New libraries only if they are compatible with GPL-3.0 and listed in [docs/specs/LICENSES.md](docs/specs/LICENSES.md).
-- `third_party/llama.cpp` is a submodule. Don't edit it.
+- No telemetry, no analytics SDKs, no Google Play Services, no Firebase.
+- Nothing leaves the phone except model downloads and explicit tool calls (search, news, weather, Wikipedia, maps) — and every one of those goes through `NetworkGate`.
+- Actions that do something (alarm, timer, calendar) ask first.
+- Only add dependencies with GPL-3.0-compatible licences, and list each one in `docs/specs/LICENSES.md`.
+- Leave `third_party/llama.cpp` alone — it is a pinned submodule, never edited in-tree.
 
-## Using AI to contribute
+AI tools are fine for writing code, with the same responsibility as writing it yourself: you own what you submit, and say so in the PR if an AI wrote a substantial part of it.
 
-AI coding tools are fine and used a lot here. You are still responsible for what you submit: build it, test it, understand it, and say in the PR which tool you used. No code copied from projects with incompatible licences.
+## Be kind
 
-## Behaviour
+We are a small crew. Be kind, assume good intent, and keep it plain.
 
-Be kind and patient. Many people here are new to open source. Criticise code, not people.
+## License
 
-## Licence
-
-By contributing you agree that your contribution is licensed under [GPL-3.0](LICENSE).
-
----
-
-## Auf Deutsch
-
-Schön, dass du helfen willst! Hain ist noch ganz am Anfang, jede Rückmeldung hilft.
-
-- **Testen:** [Testbuild-APK](https://github.com/xvoidsx/lain-app/releases) installieren und einfach benutzen.
-- **Fehler melden:** Ein [Issue](https://github.com/xvoidsx/lain-app/issues) aufmachen: was du gemacht hast, was passiert ist, was du erwartet hast, Handy-Modell, Android-Version und am besten ein Screenshot.
-- **Ideen:** Auch als Issue. Beschreib, welches Problem du lösen willst.
-- **Übersetzen:** Texte liegen in `values/strings.xml` (Englisch) und `values-de/strings.xml` (Deutsch).
-- **Code:** Erst [AGENTS.md](AGENTS.md) lesen, dann eine Aufgabe aus [TASKS.md](docs/workflow/TASKS.md) nehmen. Ein Pull Request pro Aufgabe, alle Checks grün, Texte immer auf Englisch und Deutsch.
-- **KI-Tools** sind erlaubt. Du bist trotzdem verantwortlich für deinen Code und schreibst im PR dazu, welches Tool du benutzt hast.
-- **Umgang:** Freundlich bleiben. Kritik am Code, nicht an Menschen.
+Contributions are under the same license as the project: GPL-3.0.

@@ -40,8 +40,8 @@ object ToolGuard {
     }
 
     /**
-     * The tool the newest message plainly asks for ("Brauche ich heute eine Jacke?" → weather, "Was gibt's
-     * Neues?" → news), or `null`. Stricter than [fits]: it adds a nudge to the turn, so only clear words count.
+     * The tool the newest message plainly asks for ("Do I need a jacket today?" → weather, "What's
+     * new?" → news), or `null`. Stricter than [fits]: it adds a nudge to the turn, so only clear words count.
      */
     fun asked(message: String): String? {
         val t = normal(message)
@@ -49,54 +49,31 @@ object ToolGuard {
     }
 
     /** The nudge for [asked]: call that tool (with the place from the message or the profile). */
-    fun nudge(
-        tool: String,
-        lang: String,
-    ): String =
-        when {
-            tool == WEATHER && lang == "de" ->
-                "Die Nachricht fragt nach dem Wetter: rufe weather auf, mit dem Ort aus der Nachricht, sonst aus " +
-                    "„Ort“ oder „Über den Nutzer“."
-            tool == WEATHER ->
+    fun nudge(tool: String): String =
+        when (tool) {
+            WEATHER ->
                 "The message asks about the weather: call weather, with the place from the message, " +
                     "else from \"Place\" or \"About the user\"."
-            lang == "de" -> "Die Nachricht fragt nach Nachrichten: rufe news auf."
             else -> "The message asks for the news: call news."
         }
 
     /** The line for the brain when every call of a round was left out: answer without them. */
-    fun hint(
-        tools: List<String>,
-        lang: String,
-    ): String {
+    fun hint(tools: List<String>): String {
         val names = tools.distinct().joinToString(", ")
         // T-279: a dropped search must not be told to search again
         if (tools.isNotEmpty() && tools.all { it in LOOKUPS }) {
-            return if (lang == "de") {
-                "Die Frage braucht keine Suche. Antworte direkt aus deinem Wissen, ohne Werkzeug."
-            } else {
-                "The question needs no search. Answer directly from what you know, without a tool."
-            }
+            return "The question needs no search. Answer directly from what you know, without a tool."
         }
-        return if (lang == "de") {
-            "Die Frage braucht $names nicht. Antworte aus deinem Wissen. Nur wenn dir etwas Wichtiges fehlt, " +
-                "nimm web_search mit Ort und Thema."
-        } else {
-            "The question does not need $names. Answer from what you know. Only if something important is " +
-                "missing, use web_search with the place and the topic."
-        }
+        return "The question does not need $names. Answer from what you know. Only if something important is " +
+            "missing, use web_search with the place and the topic."
     }
 
     /**
      * T-271: the brain wrote only a call that was dropped (`remember` for a topic question) or nothing
      * at all: one line so the next try answers the user in plain words.
      */
-    fun answerHint(lang: String): String =
-        if (lang == "de") {
-            "Nichts merken und kein Werkzeug. Antworte jetzt direkt dem Nutzer, in normalem Text."
-        } else {
-            "Do not save anything and use no tool. Answer the user now, directly, in plain text."
-        }
+    fun answerHint(): String =
+        "Do not save anything and use no tool. Answer the user now, directly, in plain text."
 
     /** [OWN] ask without a plain "look it up" (T-279). */
     private fun ownKnowledge(text: String) = OWN.containsMatchIn(text) && !LOOK_UP.containsMatchIn(text)
@@ -131,8 +108,7 @@ object ToolGuard {
                 ),
             NEWS to
                 Regex(
-                    "nachrichten|schlagzeilen|neuigkeiten|was gibt'?s neues|was gibt es neues|\\bnews\\b|headlines|" +
-                        "what'?s new\\b|what is new\\b",
+                    "\\bnews\\b|headlines|what'?s new\\b|what is new\\b|latest news|top stories",
                 ),
         )
 
@@ -146,10 +122,8 @@ object ToolGuard {
                 ),
             NEWS to
                 Regex(
-                    "nachricht|news|schlagzeile|neuigkeit|was gibt'?s neues|was gibt es neues|" +
-                        "neues (?:aus|von|über|zu)|" +
-                        "was ist (?:heute )?passiert|was passiert|aktuell|briefing|presse|zeitung|headline|" +
-                        "what'?s new|what happened|latest|today'?s top",
+                    "news|headline|what'?s new|what happened|latest|today'?s top|briefing|press|newspaper|" +
+                        "top stories|current events",
                 ),
         )
 }

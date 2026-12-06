@@ -214,14 +214,14 @@ class ChatEngine(
             val system = DevTuning.systemPrompt(dev, systemPrompt(promptAnchor()))
             val docs = ctx.documents.isNotEmpty()
             val schemas = if (ownModel()) emptyList() else tools?.schemas(ctx.offline, ctx.webSearch, docs).orEmpty()
-            val researchHint = if (schemas.isNotEmpty() && !ctx.offline) researchHint(mode, ctx.lang) else null
+            val researchHint = if (schemas.isNotEmpty() && !ctx.offline) researchHint(mode) else null
             val online = schemas.any { tools?.isOnline(it.name) == true }
             // T-263: a plain weather or news question gets a nudge to that tool (only then, never in general)
             val asked = ToolGuard.asked(lastUser)?.takeIf { name -> schemas.any { it.name == name } }
             val followUp =
                 (if (online) FollowUp.link(history, ctx.lang) else null)
                     ?: (if (schemas.isNotEmpty()) FollowUp.hint(history, ctx.lang) else null)
-                    ?: asked?.let { ToolGuard.nudge(it, ctx.lang) }
+                    ?: asked?.let { ToolGuard.nudge(it) }
             val hints = listOfNotNull(researchHint, followUp).joinToString(" ").ifBlank { null }
             val base = withLanguageHint(history, lastUser, hints)
             val turn = Turn(budget, lastUser, dev, schemas.map { it.name }.toSet())
@@ -237,7 +237,7 @@ class ChatEngine(
                     turn.finalRound = final
                     turn.textStarted = false
                     val roundTools = if (final) emptyList() else schemas
-                    val closing = if (final && turn.researching) listOf(closingLine(ctx.lang)) else emptyList()
+                    val closing = if (final && turn.researching) listOf(closingLine()) else emptyList()
                     // T-277: after a long research the thinking ran out in the closing round and the answer
                     // stayed empty: that round answers without thinking, from the notes instead of full pages
                     val notesOnly = final && turn.researching && round >= 2
@@ -277,9 +277,9 @@ class ChatEngine(
                             turn.guardHinted = true
                             val hint =
                                 if (proposed.all { it.name == REMEMBER }) {
-                                    ToolGuard.answerHint(ctx.lang)
+                                    ToolGuard.answerHint()
                                 } else {
-                                    ToolGuard.hint(proposed.map { it.name }, ctx.lang)
+                                    ToolGuard.hint(proposed.map { it.name })
                                 }
                             turn.add(ChatMessage(Role.SYSTEM, hint), round)
                         }
@@ -293,7 +293,7 @@ class ChatEngine(
                     if (empty && !turn.emptyRetried) {
                         turn.emptyRetried = true
                         turn.toolsOff = true
-                        turn.add(ChatMessage(Role.SYSTEM, ToolGuard.answerHint(ctx.lang)), round)
+                        turn.add(ChatMessage(Role.SYSTEM, ToolGuard.answerHint()), round)
                         round++
                         continue
                     }
@@ -308,7 +308,7 @@ class ChatEngine(
                         // T-277: never an empty bubble; a short line instead when even the retry said nothing
                         val text =
                             cleaned(result.output.text, turn).ifBlank {
-                                if (result.reason == StopReason.CANCELLED) "" else emptyAnswer(ctx.lang)
+                                if (result.reason == StopReason.CANCELLED) "" else emptyAnswer()
                             }
                         emit(
                             TurnUpdate.Finished(
@@ -997,48 +997,33 @@ class ChatEngine(
         private fun compactOf(content: String): String = PromptHistory.cut(content, COMPACT_CHARS)
 
         /** How to research in this mode, after the history; `null` = the system prompt is enough. */
-        internal fun researchHint(
-            mode: AnswerMode,
-            lang: String,
-        ): String? =
+        internal fun researchHint(mode: AnswerMode): String? =
             when {
                 mode != AnswerMode.THOROUGH -> null
-                lang == "de" -> THOROUGH_DE
                 else -> THOROUGH_EN
             }
 
         /** T-277: what the bubble says when the brain gave no answer even on the retry. */
-        internal fun emptyAnswer(lang: String): String = if (lang == "de") EMPTY_DE else EMPTY_EN
+        internal fun emptyAnswer(): String = EMPTY_EN
 
-        private const val EMPTY_DE =
-            "Dazu habe ich gerade keine Antwort zusammenbekommen. Frag gern noch einmal, vielleicht etwas anders."
         private const val EMPTY_EN =
             "I could not put an answer together this time. Feel free to ask again, maybe a little differently."
 
         /** Last line before the answer once tools are over. */
-        internal fun finalHint(lang: String): String = if (lang == "de") FINAL_DE else FINAL_EN
+        internal fun finalHint(): String = FINAL_EN
 
-        private fun closingLine(lang: String) = ChatMessage(Role.SYSTEM, finalHint(lang))
+        private fun closingLine() = ChatMessage(Role.SYSTEM, finalHint())
 
         /** T-264: at most one live update per 40 ms (25 a second), enough for smooth text. */
         internal const val STREAM_MS = 40L
 
         // T-275: answer the question itself; no talk about sources, searches or contradictions, only facts
         // the results back up
-        private const val THOROUGH_DE =
-            "Gründliche Recherche: Du hast bis zu einer Minute. Suche mit mehreren Anfragen, " +
-                "auch umformuliert und auf Englisch, und nutze verschiedene Seiten. Braucht die Frage mehrere " +
-                "Dinge, darfst du bis zu 3 passende Werkzeuge auf einmal aufrufen, nie eins, das nicht zur Frage " +
-                "passt. Stütze Fakten auf mindestens 2 Quellen und nimm nur Fakten, die in den Ergebnissen stehen."
         private const val THOROUGH_EN =
-            "Thorough research: you have up to one minute. Search with several queries, also reworded " +
-                "and in German, and use different pages. If the question needs several things, you may call up to " +
+            "Thorough research: you have up to one minute. Search with several queries, also reworded, " +
+                "and use different pages. If the question needs several things, you may call up to " +
                 "3 fitting tools at once, never one that does not fit the question. " +
                 "Back facts with at least 2 sources and use only facts that are in the results."
-        private const val FINAL_DE =
-            "Die Recherche ist beendet. Beantworte jetzt direkt die Frage, mit dem Wichtigsten zuerst. " +
-                "Schreib nur Fakten, die in den Ergebnissen oben stehen, und setz [1], [2] hinter den Satz. " +
-                "Schreib nichts über die Suche, die Quellen oder Widersprüche; fehlt etwas, sag kurz, was."
         private const val FINAL_EN =
             "The research is over. Now answer the question directly, the most important part first. " +
                 "Write only facts that are in the results above and put [1], [2] after the sentence. " +

@@ -131,7 +131,6 @@ object NewsTime {
         val pattern =
             when {
                 at.toLocalDate() == today -> "HH:mm"
-                locale.language == "de" -> "d. MMM"
                 else -> "d MMM"
             }
         return DateTimeFormatter.ofPattern(pattern, locale).format(at)

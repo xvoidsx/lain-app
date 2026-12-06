@@ -11,11 +11,8 @@ class PromptAssetsTest {
         val assets = File("src/main/assets/prompts").listFiles().orEmpty().sortedBy { it.name }
         assertEquals(
             listOf(
-                "system_full.de.txt",
                 "system_full.en.txt",
-                "system_short.de.txt",
                 "system_short.en.txt",
-                "tools.de.txt",
                 "tools.en.txt",
             ),
             assets.map { it.name },

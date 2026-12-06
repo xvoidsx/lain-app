@@ -29,7 +29,7 @@ class PromptTemplatesTest {
 
     @Test
     fun shippedFilesHaveAllSectionsAndFitTheBudget() {
-        for (lang in listOf("de", "en")) {
+        for (lang in listOf("en")) {
             val text = File("src/main/assets/prompts/tools.$lang.txt").readText()
             val t = PromptTemplates.parse(text)
             listOf(PromptTemplates.TOOLS, PromptTemplates.NUDGE, PromptTemplates.OFFLINE)
@@ -44,7 +44,7 @@ class PromptTemplatesTest {
     @Test
     fun rulesNameEveryToolAndNoQuotedReplies() {
         val tools = listOf("weather", "wikipedia", "web_search", "read_page", "calculate", "set_alarm", "set_timer")
-        for (lang in listOf("de", "en")) {
+        for (lang in listOf("en")) {
             val text = File("src/main/assets/prompts/tools.$lang.txt").readText()
             val rules = PromptTemplates.parse(text).toolRules(false)
             tools.forEach { assertTrue("$lang: $it", rules.contains(it)) }

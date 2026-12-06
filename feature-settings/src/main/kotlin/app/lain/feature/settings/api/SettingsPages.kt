@@ -90,7 +90,6 @@ internal fun SettingsPageContent(
                 settings.answerLanguage,
                 listOf(
                     AnswerLanguage.AUTO to R.string.settings_lang_auto,
-                    AnswerLanguage.DE to R.string.settings_lang_de,
                     AnswerLanguage.EN to R.string.settings_lang_en,
                 ),
                 actions.onAnswerLanguage,

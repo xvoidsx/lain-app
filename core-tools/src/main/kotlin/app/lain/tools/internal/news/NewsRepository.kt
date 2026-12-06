@@ -286,7 +286,7 @@ class NewsRepository(
     ): List<NewsItem> {
         load()
         if (stale()) refresh()
-        val pool = items(lang = lang?.takeIf { it == "de" || it == "en" })
+        val pool = items(lang = lang?.takeIf { it == "en" })
         val terms = terms(query)
         if (terms.isEmpty()) return pool.take(limit)
         return pool

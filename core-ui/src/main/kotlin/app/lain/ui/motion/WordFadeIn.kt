@@ -119,11 +119,11 @@ internal fun WordFadeInPreview() {
     HainTheme {
         androidx.compose.foundation.layout.Column {
             WordFadeIn(
-                text = "Guten Morgen! Ich bin Lain.",
+                text = "Good morning! I'm Lain.",
                 style = app.lain.ui.theme.LocalHainTypography.current.body,
             )
             WordFadeIn(
-                text = "Streaming Wörter faden einzeln ein.",
+                text = "Streaming words fade in one by one.",
                 style = app.lain.ui.theme.LocalHainTypography.current.bodySmall,
             )
         }

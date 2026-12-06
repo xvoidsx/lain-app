@@ -240,8 +240,7 @@ class ResearchLoopTest {
 
     @Test
     fun researchHintOnlyForThorough() {
-        assertNull(ChatEngine.researchHint(AnswerMode.AUTO, "de"))
-        assertTrue(ChatEngine.researchHint(AnswerMode.THOROUGH, "de")!!.contains("mindestens 2 Quellen"))
-        assertTrue(ChatEngine.researchHint(AnswerMode.THOROUGH, "en")!!.contains("at least 2 sources"))
+        assertNull(ChatEngine.researchHint(AnswerMode.AUTO))
+        assertTrue(ChatEngine.researchHint(AnswerMode.THOROUGH)!!.contains("at least 2 sources"))
     }
 }

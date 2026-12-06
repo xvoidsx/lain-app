@@ -40,7 +40,6 @@ class LainApp : Application() {
                 context = this,
                 repository = { news.get() },
                 maker = BriefingMaker(FileBriefingStore(File(filesDir, "news/briefing.json"))),
-                lang = { if (resources.configuration.locales[0]?.language == "de") "de" else "en" },
             )
         // T-114: the background extraction needs the chats (the database) and the brain in use.
         // T-267: the picked brain (as in the chat), not the default one: with LFM3-Omni as the new

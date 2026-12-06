@@ -28,7 +28,7 @@ sealed interface AskResult {
 /**
  * Questions about the open article to Lain (T-078): the article text goes along as context, cut to
  * what fits next to the question and the answer in the brain's context ([contextTokens]). Thinking
- * off, answer in [lang], only from the article. Nothing is stored; "Im Chat weiterführen" takes it
+ * off, answer in English, only from the article. Nothing is stored; "Continue in chat" takes it
  * into a normal chat.
  */
 class ArticleAsk(
@@ -39,14 +39,13 @@ class ArticleAsk(
     suspend fun ask(
         article: Article,
         question: String,
-        lang: String,
     ): AskResult {
         val q = question.trim().take(MAX_QUESTION)
         if (q.isEmpty()) return AskResult.Failed
         val user = userText(article, q, budgetChars(contextTokens()))
         val raw =
             try {
-                brain.complete(systemPrompt(lang), user)
+                brain.complete(systemPrompt(), user)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -63,7 +62,7 @@ class ArticleAsk(
         /** Tokens kept free for the instructions, the question and Lain's answer. */
         const val RESERVED_TOKENS = 1_100
 
-        /** German and English news text: about 3.5 characters per token on LFM3; a little less to be safe. */
+        /** English news text: about 3.5 characters per token on LFM3; a little less to be safe. */
         const val CHARS_PER_TOKEN = 3
         const val MIN_ARTICLE_CHARS = 1_500
         const val MAX_ARTICLE_CHARS = 24_000
@@ -101,31 +100,18 @@ class ArticleAsk(
             }
         }
 
-        fun systemPrompt(lang: String): String =
-            if (lang == "de") {
-                "Du bist Lain, ein freundlicher Assistent. Über der Linie steht ein Nachrichtenartikel, darunter " +
-                    "eine Frage dazu. Antworte auf Deutsch, kurz und in einfacher Sprache (höchstens 6 Sätze " +
-                    "oder 5 Stichpunkte). Nutze nur, was im Artikel steht; steht es nicht drin, sag das ehrlich. " +
-                    "Keine eigene Meinung."
-            } else {
-                "You are Lain, a friendly assistant. Above the line is a news article, below it a question about " +
-                    "it. Answer in English, short and in plain words (at most 6 sentences or 5 bullet points). " +
-                    "Only use what the article says; if it does not say it, say so honestly. No opinion."
-            }
+        fun systemPrompt(): String =
+            "You are Lain, a friendly assistant. Above the line is a news article, below it a question about " +
+                "it. Answer in English, short and in plain words (at most 6 sentences or 5 bullet points). " +
+                "Only use what the article says; if it does not say it, say so honestly. No opinion."
 
-        /** What "Im Chat weiterführen" puts into a new chat: article, link, the question and Lain's answer. */
+        /** What "Continue in chat" puts into a new chat: article, link, the question and Lain's answer. */
         fun chatHandOff(
             article: Article,
             question: String,
             answer: String,
-            lang: String,
         ): String =
-            if (lang == "de") {
-                "Zum Artikel „${article.title}“ (${article.url}):\n\nIch habe gefragt: $question\n\n" +
-                    "Du hast geantwortet: $answer\n\n"
-            } else {
-                "About the article “${article.title}” (${article.url}):\n\nI asked: $question\n\n" +
-                    "You answered: $answer\n\n"
-            }
+            "About the article “${article.title}” (${article.url}):\n\nI asked: $question\n\n" +
+                "You answered: $answer\n\n"
     }
 }

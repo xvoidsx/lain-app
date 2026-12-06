@@ -25,23 +25,22 @@ import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
 
 /**
- * The optional daily briefing note (T-079, off by default; News → Einstellungen). Once a day around
+ * The optional daily briefing note (T-079, off by default; News → Settings). Once a day around
  * [HOUR] o'clock a background job loads the feeds through the gate, makes today's briefing (the
  * stories' own sentences, no brain in the background) and shows a quiet notification. Tapping it
- * opens Lain on the news page.
+ * opens Lain on the news page. English only, like the rest of the news.
  */
 class BriefingDaily(
     private val context: Context,
     private val repository: () -> NewsRepository,
     private val maker: BriefingMaker,
-    private val lang: () -> String,
 ) {
     /** One run of the job; `true` when a note was shown. */
     suspend fun run(): Boolean {
         val news = repository()
         news.load()
         news.refresh()
-        val briefing = maker.today(news.items(), lang(), useBrain = false) ?: return false
+        val briefing = maker.today(news.items(), useBrain = false) ?: return false
         return notify(briefing)
     }
 

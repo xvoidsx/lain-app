@@ -1,7 +1,7 @@
 package app.lain.llm.internal
 
 /**
- * Prompt text kept out of the code (4d, T-184): `assets/prompts/tools.<de|en>.txt` with sections
+ * Prompt text kept out of the code (4d, T-184): `assets/prompts/tools.en.txt` with sections
  * like `[tools]`, `[examples]`, `[nudge]`, `[offline]`. Lines starting with `//` are comments.
  * The host eval (`tools/eval/tool_eval.py`) reads the same files with the same rules.
  */

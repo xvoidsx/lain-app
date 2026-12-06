@@ -43,7 +43,7 @@ class NewsTool(
                         }
                         putJsonObject("lang") {
                             put("type", "string")
-                            put("enum", JsonArray(listOf("de", "en", "any").map(::JsonPrimitive)))
+                            put("enum", JsonArray(listOf("en", "any").map(::JsonPrimitive)))
                         }
                     }
                     put("required", JsonArray(emptyList()))
@@ -54,9 +54,9 @@ class NewsTool(
         args: Map<String, Any?>,
         ctx: ToolContext,
     ): ToolResult {
-        // T-236: no topic, or only "news" / "Schlagzeilen" → the top headlines, never a question back
+        // T-236: no topic, or only "news" / "headlines" → the top headlines, never a question back
         val query = NewsQuery.topic(Args.string(args, "query") ?: Args.string(args, "topic"))
-        val lang = Args.string(args, "lang")?.lowercase(Locale.ROOT)?.takeIf { it == "de" || it == "en" }
+        val lang = Args.string(args, "lang")?.lowercase(Locale.ROOT)?.takeIf { it == "en" }
         val items = repository.search(query, lang)
         if (items.isEmpty()) {
             val about = query?.let { " about '$it'" }.orEmpty()

@@ -3,7 +3,7 @@ package app.lain.llm.internal
 import app.lain.common.api.AnswerLanguage
 import java.util.Locale
 
-/** Language the system prompt is written in (there are prompts in German and English only). */
+/** Language the system prompt is written in: English only (the German prompt was removed). */
 enum class ReplyLanguage(
     val tag: String,
 ) {
@@ -12,8 +12,8 @@ enum class ReplyLanguage(
     ;
 
     companion object {
-        /** German for a German device, English for every other device language. */
-        fun fromLocale(locale: Locale): ReplyLanguage = if (locale.language == DE.tag) DE else EN
+        /** English for every device language. */
+        fun fromLocale(locale: Locale): ReplyLanguage = EN
     }
 }
 
@@ -26,8 +26,8 @@ data class MessageLanguage(
     val nameDe: String,
     val nameEn: String,
 ) {
-    /** The prompt language that fits best: German for German, English for every other language. */
-    val prompt: ReplyLanguage get() = if (tag == ReplyLanguage.DE.tag) ReplyLanguage.DE else ReplyLanguage.EN
+    /** The prompt language that fits best: English, always. */
+    val prompt: ReplyLanguage get() = ReplyLanguage.EN
 
     companion object {
         val GERMAN = MessageLanguage("de", "Deutsch", "German")
@@ -51,12 +51,10 @@ data class MessageLanguage(
 }
 
 /**
- * Decides in which language Lain answers (I18N.md, T-080).
- *
- * Rule (Oskar, 03.11.2026): Lain answers in the language of the user's message, whatever language it is,
- * so everyone can use Lain. A 1.7B model follows the language of its system prompt more than a rule in
- * it, so (1) the prompt is German or English, (2) a short hint right before the answer names the
- * language of the last message ("Answer in Turkish."). A fixed setting (DE or EN) always wins.
+ * Decides in which language Lain answers (T-080): English, always. The system prompt is the
+ * English one and the hint before the answer names English, so the cached prompt start stays
+ * valid. Language detection still exists for speech (ChatVoice picks the dictation language
+ * from the message) and for the tests, but it no longer decides the answer language.
  */
 object ReplyLanguagePolicy {
     private val WORD = Regex("""\p{L}+(?:'\p{L}+)?""")
@@ -156,34 +154,25 @@ object ReplyLanguagePolicy {
         )
 
     /**
-     * Language of the system prompt: fixed by the setting, else the device language. It does not follow
-     * each message, so the cached prompt start stays valid; the hint names the answer's language (host
-     * test 03.11.2026: a German or English prompt plus "Answer in Turkish." answers in Turkish).
+     * Language of the system prompt: always English. "Automatisch" resolves to English, and so
+     * does a stored German setting. The parameters stay so call sites are stable.
      */
+    @Suppress("UnusedParameter", "UNUSED_PARAMETER")
     fun promptLanguage(
         setting: AnswerLanguage,
         device: ReplyLanguage,
-    ): ReplyLanguage =
-        when (setting) {
-            AnswerLanguage.DE -> ReplyLanguage.DE
-            AnswerLanguage.EN -> ReplyLanguage.EN
-            AnswerLanguage.AUTO -> device
-        }
+    ): ReplyLanguage = ReplyLanguage.EN
 
     /**
-     * Language of the next answer: fixed by the setting, else the newest user message whose language is
-     * clear (short ones like "Hi" or "ok" keep the language of the chat), else the device language.
+     * Language of the next answer: always English. "Automatisch" resolves to English, and so
+     * does a stored German setting. The parameters stay so call sites are stable.
      */
+    @Suppress("UnusedParameter", "UNUSED_PARAMETER")
     fun replyLanguage(
         setting: AnswerLanguage,
         userMessages: List<String>,
         device: MessageLanguage,
-    ): MessageLanguage =
-        when (setting) {
-            AnswerLanguage.DE -> MessageLanguage.GERMAN
-            AnswerLanguage.EN -> MessageLanguage.ENGLISH
-            AnswerLanguage.AUTO -> userMessages.asReversed().firstNotNullOfOrNull { detectLanguage(it) } ?: device
-        }
+    ): MessageLanguage = MessageLanguage.ENGLISH
 
     /** German/English only (kept for callers that only need the prompt language). */
     fun detect(text: String): ReplyLanguage? = detectLanguage(text)?.takeIf { it.tag == "de" || it.tag == "en" }?.prompt

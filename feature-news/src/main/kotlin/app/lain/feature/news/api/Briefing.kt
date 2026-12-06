@@ -71,50 +71,6 @@ object BriefingPicker {
 
     private val STOP =
         setOf(
-            "aber",
-            "alle",
-            "auch",
-            "auf",
-            "aus",
-            "beim",
-            "dass",
-            "dem",
-            "den",
-            "der",
-            "des",
-            "die",
-            "doch",
-            "eine",
-            "einem",
-            "einen",
-            "einer",
-            "eines",
-            "für",
-            "gegen",
-            "hat",
-            "haben",
-            "nach",
-            "nicht",
-            "noch",
-            "über",
-            "und",
-            "unter",
-            "vom",
-            "von",
-            "vor",
-            "wie",
-            "wird",
-            "werden",
-            "zum",
-            "zur",
-            "soll",
-            "sind",
-            "mehr",
-            "neue",
-            "neuer",
-            "neues",
-            "jetzt",
-            "heute",
             "this",
             "that",
             "with",
@@ -138,7 +94,48 @@ object BriefingPicker {
             "news",
             "live",
             "video",
-            "kommentar",
+            "also",
+            "just",
+            "like",
+            "many",
+            "much",
+            "some",
+            "then",
+            "there",
+            "these",
+            "those",
+            "through",
+            "under",
+            "very",
+            "while",
+            "would",
+            "could",
+            "should",
+            "your",
+            "yours",
+            "ours",
+            "being",
+            "between",
+            "during",
+            "before",
+            "other",
+            "another",
+            "first",
+            "last",
+            "only",
+            "such",
+            "them",
+            "where",
+            "which",
+            "within",
+            "without",
+            "year",
+            "years",
+            "today",
+            "yesterday",
+            "report",
+            "reports",
+            "comment",
             "interview",
         )
 
@@ -298,11 +295,11 @@ object BriefingJson {
 enum class BriefingStep { FEEDS, READING, SUMMING_UP }
 
 /**
- * Today's briefing (T-079): made at most once a day and kept in [store]; "Neu erzeugen" makes it
+ * Today's briefing (T-079): made at most once a day and kept in [store]; "Make again" makes it
  * again. With a brain each point is one short sentence written on the phone; without one (or when it
  * fails) the points are the stories' own first sentences. [quickBrain] is used when the screen opens
  * and should only answer when the brain is already loaded (no 1 GB load just for the briefing);
- * [brain] is used for "Neu erzeugen". A briefing made without the brain is made again with it once
+ * [brain] is used for "Make again". A briefing made without the brain is made again with it once
  * the brain is there.
  */
 class BriefingMaker(
@@ -326,12 +323,12 @@ class BriefingMaker(
 
     /**
      * Today's briefing from [items]: the kept one unless [force] (or it was made without the brain
-     * and [useBrain] allows it now). `null` when there are too few headlines.
+     * and [useBrain] allows it now). `null` when there are too few headlines. English only:
+     * German stories never make it into the briefing, even from a feed the user added.
      */
     @Suppress("CyclomaticComplexMethod") // kept, upgrade, forced and too-few cases in one locked step
     suspend fun today(
         items: List<NewsItem>,
-        lang: String,
         force: Boolean = false,
         useBrain: Boolean = true,
         onStep: (BriefingStep) -> Unit = {},
@@ -342,7 +339,7 @@ class BriefingMaker(
             if (kept != null && !force && !upgrade) return@withLock kept
             val now = clock()
             onStep(BriefingStep.READING)
-            val stories = BriefingPicker.stories(items, now)
+            val stories = BriefingPicker.stories(items.filter { it.lang != "de" }, now)
             if (stories.size < MIN_STORIES) return@withLock kept
             val writer =
                 if (!useBrain) {
@@ -353,7 +350,7 @@ class BriefingMaker(
                     quickBrain
                 }
             if (writer != null) onStep(BriefingStep.SUMMING_UP)
-            val sentences = writer?.let { brainSentences(it, stories, lang) }
+            val sentences = writer?.let { brainSentences(it, stories) }
             // an upgrade without an answer keeps today's briefing as it is
             if (upgrade && !force && sentences == null) return@withLock kept
             val points =
@@ -374,7 +371,6 @@ class BriefingMaker(
     private suspend fun brainSentences(
         brain: BrainCall,
         stories: List<BriefingStory>,
-        lang: String,
     ): List<String>? {
         val list =
             stories
@@ -382,7 +378,7 @@ class BriefingMaker(
                 .joinToString("\n")
         val answer =
             try {
-                brain.complete(prompt(lang), list)
+                brain.complete(prompt(), list)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -399,16 +395,11 @@ class BriefingMaker(
         private const val TEASER = 220
         private val NUMBERED = Regex("""^\s*(\d{1,2})[.)]\s*(.+)$""")
 
-        fun prompt(lang: String): String =
-            if (lang == "de") {
-                "Unten stehen die wichtigsten Meldungen des Tages, nummeriert. Schreib zu jeder Nummer genau " +
-                    "einen kurzen, sachlichen Satz auf Deutsch in einfacher Sprache, der sagt, was passiert ist. " +
-                    "Format: \"1. Satz\". Keine Einleitung, keine eigene Meinung, nichts erfinden."
-            } else {
-                "Below are the day's most important news items, numbered. For each number write exactly one " +
-                    "short, neutral sentence in plain English that says what happened. Format: \"1. Sentence\". " +
-                    "No intro, no opinion, do not make anything up."
-            }
+        /** English only: the briefing prompt is always the English one. */
+        fun prompt(): String =
+            "Below are the day's most important news items, numbered. For each number write exactly one " +
+                "short, neutral sentence in plain English that says what happened. Format: \"1. Sentence\". " +
+                "No intro, no opinion, do not make anything up."
 
         /** Line `n.` of the brain's answer for n = 1..[count] (thinking dropped); `null` where missing. */
         fun numbered(

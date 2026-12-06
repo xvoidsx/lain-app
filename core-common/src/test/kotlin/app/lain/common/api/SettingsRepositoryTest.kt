@@ -102,8 +102,8 @@ class SettingsRepositoryTest {
     @Test
     fun customInstructionsListOnlyWhatIsSet() {
         assertEquals(
-            "Answer in the language the user writes in. If unsure, answer in German.",
-            HainSettings(answerLanguage = AnswerLanguage.AUTO).customInstructions("German"),
+            "Always answer in English.",
+            HainSettings(answerLanguage = AnswerLanguage.AUTO).customInstructions(),
         )
         val text = HainSettings(answerLanguage = AnswerLanguage.EN, style = " short ").customInstructions()
         assertEquals("Always answer in English.\nHow the user wants answers: short", text)

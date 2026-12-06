@@ -99,7 +99,6 @@ Every item respects `reduce_motion` and is owned by the named component.
 
 1. Copy the closest Composables UI component → restyle with tokens (never start from an empty file).
 2. Every component gets `@Preview` light/dark + a **Roborazzi/Paparazzi screenshot test** (T-018 adds Roborazzi). The model renders, looks at the PNG, fixes, repeats.
-3. Reference screenshots live in `docs/design/` – the reviewer compares side by side.
 
 **Looked at, not used:** `prompt-bar` and `llm-typewriter` (Apache-2.0, nice ideas, but 0.x, one maintainer, Material-based) → use as reference only. GetStream AI components (tied to Stream SDK). eagle-render (Material 3 defaults). Composables UI (opinionated look; we only want Unstyled).
 

@@ -1,13 +1,10 @@
 # DESIGN_SYSTEM.md — look & feel (ADR-08, ADR-09)
 
-Mockups (style direction only, texts are placeholders): `docs/design/design1_klar_dark.png` … `design5_voice_buddy.png`.
-Use 1 (dark) + 2 (light) for the app, 5 for voice mode, 4 for the optional home screen. 3 (glass) only as accent in news, never blur on low-end devices.
-
 ## 1. Rules
 
 - Built on `androidx.compose.foundation` + **Compose Unstyled** primitives (behaviour/a11y), styled by us. Our components live in `:core-ui` (`app.lain.ui`). **No `androidx.compose.material3` components on screen.** Libraries and the full motion table: `UI_LIBRARIES.md`.
 - Looks like ChatGPT/Claude: lots of white space, assistant answers as plain text without bubble, user messages in a grey bubble on the right, pill-shaped composer at the bottom, side drawer for chats.
-- Since the 03.11.2026 redesign: **one design language** for every screen — `docs/design/DESIGN_LANGUAGE.md` (three depth levels FLAT / RAISED / FLOATING, three radii + capsule, one motion language). No other shadows, thin 1 dp hairlines, no gradients except the mascot, the welcome-tour wash, the thinking glow and the voice ring.
+- Since the 03.11.2026 redesign: **one design language** for every screen — three depth levels FLAT / RAISED / FLOATING, three radii + capsule, one motion language. No other shadows, thin 1 dp hairlines, no gradients except the mascot, the welcome-tour wash, the thinking glow and the voice ring.
 
 ## 2. Tokens (`HainColors`, `HainType`, `HainShapes`, `HainSpacing`)
 
@@ -25,7 +22,7 @@ Use 1 (dark) + 2 (light) for the app, 5 for voice mode, 4 for the optional home 
 | `online` (internet used indicator) | #00A8A8 | #00FFFF |
 | `danger` | #D92D2D | #FF3131 |
 
-Typography: font **Hanken Grotesk** (bundled, OFL; replaced Inter on 03.11.2026, see `docs/design/DESIGN_LANGUAGE.md` §1 for the current scale) — option "Gut lesbar" switches to **Atkinson Hyperlegible** (OFL).
+Typography: font **Hanken Grotesk** (bundled, OFL; replaced Inter on 03.11.2026) — option "Easy to read" switches to **Atkinson Hyperlegible** (OFL).
 | Style | size/line | weight |
 |---|---|---|
 | `display` | 28/34 | 600 |
@@ -70,13 +67,13 @@ Easings: linear, in, out, inOut (cubic), back (overshoot), spring (damped `1−e
 
 **Layering:** a base state plays continuously; a micro-action is overlaid: additive for offsets/angles, multiplicative for scales, and its eyes/fx win while ≠ neutral (reference implementation: `pim_preview.html`, `frame()`).
 
-**PimIdleDirector** (only in idle, `idleSchedule` in JSON): every 3.5–9 s pick a weighted random micro-action (blink most often, sneeze/dozing rare), never one of the last 2; independent blink every 3–6 s; > 60 s untouched → dozing → sleeping; any touch/typing wakes Pim (surprised small or blink).
+**PimIdleDirector** (only in idle, `idleSchedule` in JSON): every 3.5–9 s pick a weighted random micro-action (blink most often, sneeze/dozing rare), never one of the last 2; independent blink every 3–6 s; > 60 s untouched → dozing → sleeping; any touch/typing wakes Lain (surprised small or blink).
 
-**Event → motion map:** app start / new chat → leaf_wave · user types → peek_caret (eyes follow caret ≤ 2 dp) · send → nod · model thinking → thinking · streaming/TTS → speaking (bob from audio RMS) · mic open → listening (stretch from mic RMS) · success/confirm → happy · first model installed / long task done → celebrate + Konfetti leaves · error → error · "can't do that" → headshake · compliment/thanks detected → shy · question back to user → curious_tilt · download → downloading (`leafScale` = progress) · tap Pim → tap_squish + light haptic (3 taps in 1 s → giggle) · offline banner → sleeping (40 dp).
+**Event → motion map:** app start / new chat → leaf_wave · user types → peek_caret (eyes follow caret ≤ 2 dp) · send → nod · model thinking → thinking · streaming/TTS → speaking (bob from audio RMS) · mic open → listening (stretch from mic RMS) · success/confirm → happy · first model installed / long task done → celebrate + confetti leaves · error → error · "can't do that" → headshake · compliment/thanks detected → shy · question back to user → curious_tilt · download → downloading (`leafScale` = progress) · tap Lain → tap_squish + light haptic (3 taps in 1 s → giggle) · offline banner → sleeping (40 dp).
 
 **Sizes:** empty chat 96 dp · voice mode 180 dp · errors 72 dp · offline 40 dp · avatar 20 dp (static, only blink + thinking, no fx, no vein).
 
-**Rules:** max one Pim on screen except voice mode; never in settings lists; setting `show_pim` (default true); `reduce_motion` → only blink, no fx, no hops. Pim voice: see VOICE.md "Pim voice". Seasonal touches are v2.
+**Rules:** max one Lain on screen except voice mode; never in settings lists; setting `show_pim` (default true); `reduce_motion` → only blink, no fx, no hops. Seasonal touches are v2.
 
 ## 5. Screens (v1)
 
