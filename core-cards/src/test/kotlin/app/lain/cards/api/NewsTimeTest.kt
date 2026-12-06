@@ -19,7 +19,8 @@ class NewsTimeTest {
 
     @Test fun earlierDaysShowTheDate() {
         val at = Instant.parse("2026-11-02T08:05:00Z").toEpochMilli()
-        assertEquals("2. Nov.", NewsTime.label(at, now, zone, Locale.GERMAN))
+        // English only: every locale gets the "d MMM" format now (was "2. Nov." for German)
+        assertEquals("2 Nov", NewsTime.label(at, now, zone, Locale.GERMAN))
         assertEquals("2 Nov", NewsTime.label(at, now, zone, Locale.ENGLISH))
     }
 
