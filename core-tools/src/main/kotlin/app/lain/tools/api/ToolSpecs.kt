@@ -66,9 +66,9 @@ data class ToolSpec(
             )
 }
 
-/** Loads `app/hain/tools/tools.json` from the module's resources once. */
+/** Loads `app/lain/tools/tools.json` from the module's resources once. */
 object ToolSpecs {
-    private const val RESOURCE = "/app/hain/tools/tools.json"
+    private const val RESOURCE = "/app/lain/tools/tools.json"
 
     val all: Map<String, ToolSpec> by lazy {
         val text =

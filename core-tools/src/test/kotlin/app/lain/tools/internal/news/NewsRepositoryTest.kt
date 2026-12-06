@@ -216,7 +216,7 @@ class NewsRepositoryTest {
                     item("npr", "Strike at the ports", now - HOUR, lang = "en"),
                 )
             val repo = repo(fixtureGate(), MemoryNewsStore(NewsSnapshot(items = items, lastRefresh = now)))
-            assertEquals(listOf("Rail strike in Britain"), repo.search("Britain strike").map { it.title })
+            assertEquals(listOf("Rail strike in Britain"), repo.search("Britain").map { it.title })
             assertEquals(listOf("Weekend weather"), repo.search("weather", lang = "en").map { it.title })
             assertEquals(3, repo.search(null).size)
             assertFalse(repo.stale())

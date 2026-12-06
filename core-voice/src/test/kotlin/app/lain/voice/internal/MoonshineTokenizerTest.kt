@@ -11,7 +11,7 @@ class MoonshineTokenizerTest {
         {"added_tokens":[{"id":0,"content":"<unk>","special":true},{"id":1,"content":"<s>","special":true},
           {"id":2,"content":"</s>","special":true}],
          "model":{"type":"BPE","byte_fallback":true,"vocab":{"<unk>":0,"<s>":1,"</s>":2,
-           "<0xC3>":3,"<0xBC>":4,"▁Hallo":5,",":6,"▁ich":7,"▁bin":8,"▁P":9,"im":10,".":11,"▁gr":12,"n":13}}}
+           "<0xC3>":3,"<0xBC>":4,"▁Hallo":5,",":6,"▁ich":7,"▁bin":8,"▁L":9,"ain":10,".":11,"▁gr":12,"n":13}}}
         """.trimIndent()
 
     private val tokenizer = MoonshineTokenizer.fromJson(json)

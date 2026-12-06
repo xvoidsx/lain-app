@@ -22,11 +22,11 @@ class ToolGuardTest {
 
     @Test
     fun ownKnowledgeAsksNeedNoLookup() {
-        assertFalse(ToolGuard.fits("web_search", listOf("Give me 3 words to learn for today")))
+        assertFalse(ToolGuard.fits("web_search", listOf("Give me 3 vocab words to learn for today")))
         assertFalse(ToolGuard.fits("wikipedia", listOf("Translate “good morning” into Spanish")))
         assertFalse(ToolGuard.fits("web_search", listOf("tell me a joke")))
         assertTrue(ToolGuard.fits("web_search", listOf("Search the internet for Spanish word apps")))
-        assertTrue(ToolGuard.fits("calculate", listOf("Give me 3 words to learn for today")))
+        assertTrue(ToolGuard.fits("calculate", listOf("Give me 3 vocab words to learn for today")))
         assertFalse(ToolGuard.hint(listOf("web_search")).contains("use web_search"))
         assertTrue(ToolGuard.hint(listOf("weather")).contains("use web_search"))
     }
