@@ -1,0 +1,299 @@
+@import 'tailwindcss';
+
+/* Hanken Grotesk, the app font (OFL-1.1, self-hosted, see LICENSES.md) */
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 300; font-display: swap; src: url('./assets/fonts/hankengrotesk-light.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 400; font-display: swap; src: url('./assets/fonts/hankengrotesk-regular.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 500; font-display: swap; src: url('./assets/fonts/hankengrotesk-medium.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 600 700; font-display: swap; src: url('./assets/fonts/hankengrotesk-semibold.woff2') format('woff2'); }
+
+/* Style A "Lichtung" — the same tokens as core-ui (HainStyle.kt, LICHTUNG light/dark).
+   Colours are CSS variables so dark mode only swaps the values. */
+@theme {
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-bg: var(--c-bg);
+  --color-card: var(--c-card);
+  --color-surface: var(--c-surface);
+  --color-surface-high: var(--c-surface-high);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-hain: var(--c-accent);
+  --color-hain-ink: var(--c-accent-ink);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-on-accent: var(--c-on-accent);
+  --color-online: var(--c-online);
+  --radius-tile: 12px;
+  --radius-card: 16px;
+}
+
+:root {
+  color-scheme: light dark;
+  --c-bg: #ffffff;
+  --c-card: #ffffff;
+  --c-surface: #f5f6f5;
+  --c-surface-high: #edefee;
+  --c-line: #e5e8e6;
+  --c-ink: #0e1110;
+  --c-muted: #5e6561;
+  --c-accent: #16a36b;
+  --c-accent-ink: #0e7d51;
+  --c-accent-soft: #e8f5ee;
+  --c-on-accent: #ffffff;
+  --c-online: #e8833a;
+  --c-shadow: rgba(13, 26, 20, 0.06);
+  --c-mist-1: rgba(127, 214, 164, 0.35);
+  --c-mist-2: rgba(95, 211, 207, 0.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #0e1110;
+    --c-card: #141816;
+    --c-surface: #171b19;
+    --c-surface-high: #202523;
+    --c-line: #272c2a;
+    --c-ink: #eceeed;
+    --c-muted: #9aa39e;
+    --c-accent: #1fb877;
+    --c-accent-ink: #4fd497;
+    --c-accent-soft: #14271e;
+    --c-on-accent: #06130c;
+    --c-online: #f0964f;
+    --c-shadow: rgba(0, 0, 0, 0.4);
+    --c-mist-1: rgba(31, 184, 119, 0.16);
+    --c-mist-2: rgba(95, 211, 207, 0.08);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  overflow-x: hidden;
+}
+::selection {
+  background: color-mix(in srgb, var(--c-accent) 25%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+/* Header (T-105): one background layer that fades in softly after scrolling (no jump of the
+   blur), a calm hairline + shadow, and a row that gets a little lower. The scroll state comes from
+   src/client.ts (data-scrolled, with hysteresis so it never flickers at the threshold). */
+.site-nav {
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: color-mix(in srgb, var(--c-bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--c-line);
+  box-shadow: 0 6px 20px -14px var(--c-shadow);
+  transition: opacity 0.35s var(--nav-ease);
+  will-change: opacity;
+}
+.site-nav[data-scrolled] .nav-bg { opacity: 1; }
+.nav-row {
+  height: 4rem;
+  transition: height 0.35s var(--nav-ease);
+}
+.site-nav[data-scrolled] .nav-row { height: 3.5rem; }
+@media (max-width: 1023px) {
+  /* on phones the row keeps its height, so the menu button never moves under your finger */
+  .site-nav[data-scrolled] .nav-row { height: 4rem; }
+}
+.nav-link {
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+}
+.nav-link:hover {
+  background: var(--c-surface);
+  color: var(--c-ink);
+}
+.nav-link:active {
+  background: var(--c-surface-high);
+}
+
+.footer-link {
+  transition: color 0.2s ease-out;
+}
+.footer-link:hover { color: var(--c-accent-ink); }
+
+/* Card: white, hairline, almost no shadow (Lichtung "FLAT"/"RAISED") */
+.card {
+  background: var(--c-card);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px var(--c-shadow);
+}
+.card-hover {
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card-hover:hover {
+  border-color: color-mix(in srgb, var(--c-accent) 35%, var(--c-line));
+  box-shadow: 0 8px 24px -16px var(--c-shadow), 0 1px 2px var(--c-shadow);
+}
+
+/* Soft blurred mint light behind the hero (no glass, just blur + gradient) */
+.mist {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mist::before,
+.mist::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+}
+.mist::before {
+  width: 46rem;
+  height: 30rem;
+  right: -12rem;
+  top: -8rem;
+  background: var(--c-mist-1);
+  animation: drift 18s ease-in-out infinite;
+}
+.mist::after {
+  width: 34rem;
+  height: 24rem;
+  left: -14rem;
+  top: 16rem;
+  background: var(--c-mist-2);
+  animation: drift 22s ease-in-out infinite reverse;
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-3rem, 2rem, 0); }
+}
+
+/* Buttons: 12 dp radius like the app, flat */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-[15px] font-medium transition;
+  border-radius: 12px;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: var(--c-ink);
+  color: var(--c-bg);
+}
+.btn-primary:hover { background: color-mix(in srgb, var(--c-ink) 86%, var(--c-accent)); }
+.btn-ghost {
+  background: var(--c-card);
+  color: var(--c-ink);
+  border: 1px solid var(--c-line);
+}
+.btn-ghost:hover { background: var(--c-surface); }
+
+/* Status badges */
+.badge {
+  @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium;
+}
+.badge-ready {
+  background: var(--c-accent-soft);
+  color: var(--c-accent-ink);
+}
+.badge-soon {
+  background: var(--c-surface-high);
+  color: var(--c-muted);
+}
+/* T-269: the three feature marks, calm on purpose: green = new in 0.2, hairline = since 0.1,
+   dashed = planned (not in the app yet) */
+.badge-new {
+  background: var(--c-accent-soft);
+  color: var(--c-accent-ink);
+}
+.badge-since {
+  background: var(--c-card);
+  color: var(--c-ink);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+}
+.badge-planned {
+  background: transparent;
+  color: var(--c-muted);
+  box-shadow: none;
+  outline: 1px dashed color-mix(in srgb, var(--c-muted) 55%, transparent);
+  outline-offset: -1px;
+}
+.card-planned {
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+/* Screenshot frame: thin device outline, no heavy 3D */
+.device {
+  border-radius: 28px;
+  padding: 6px;
+  background: var(--c-card);
+  border: 1px solid var(--c-line);
+  box-shadow: 0 24px 50px -30px var(--c-shadow), 0 1px 2px var(--c-shadow);
+}
+.device img {
+  border-radius: 22px;
+}
+.device picture {
+  display: block;
+}
+.device-wide {
+  border-radius: 22px;
+}
+.device-wide img {
+  border-radius: 16px;
+}
+
+/* Scroll reveal (class "in" is added by src/client.ts). Without JS everything stays visible. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0s);
+}
+.js [data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+.fade-up {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+}
+.float { animation: float 7s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+html:not(.cv-off) main > section:not(#top) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

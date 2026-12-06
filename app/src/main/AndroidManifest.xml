@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- T-068: lets Hain hand an alarm or timer to the clock app after you tap "Stellen" (normal permission, no prompt) -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <!-- T-096: short, crisp haptic primitives (VibrationEffect.Composition); normal permission, no prompt -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- 3b-2: rough last known location for "Wetter" without a place; asked only when you switch it on -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:name=".LainApp"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true">
+
+        <!-- T-144: singleTask so the share sheet, the widget and the tile reach the one open Hain
+             (onNewIntent). Shared text (and links) open a new chat with the text in the message box;
+             nothing is sent on its own. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.Lain"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter android:label="@string/share_target_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- T-253: share a PDF, photo or text file into Hain: a new chat with the file attached -->
+            <intent-filter android:label="@string/share_target_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="text/markdown" />
+            </intent-filter>
+        </activity>
+
+        <!-- T-103: two launcher entries for the Lain icon (3D default, flat). Only one is
+             enabled at a time; AppIconSwitcher flips them (Settings → Look → App icon, onboarding).
+             Both open MainActivity, which stays exported for direct starts (adb). -->
+        <activity-alias
+            android:name=".Launcher3D"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".LauncherFlat"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_flat"
+            android:roundIcon="@mipmap/ic_launcher_flat_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- T-144: home screen widget "Frag Lain" (Glance) -->
+        <receiver
+            android:name=".entry.HainWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/hain_widget_info" />
+        </receiver>
+
+        <!-- T-144: quick settings tile "Neuer Chat" -->
+        <service
+            android:name=".entry.NewChatTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_new_chat"
+            android:label="@string/tile_new_chat"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="false" />
+        </service>
+    </application>
+</manifest>

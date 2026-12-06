@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_title">Lain</string>
+    <string name="chat_greeting">Hi! What can I do for you?</string>
+    <string name="chat_greeting_body">Everything stays on your phone.</string>
+    <string name="chat_placeholder">Message Lain</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_stop">Stop</string>
+    <string name="chat_menu">Open chats</string>
+    <string name="chat_settings">Settings</string>
+    <string name="chat_news">News</string>
+    <string name="chat_new">New chat</string>
+    <string name="chat_copy">Copy</string>
+    <string name="chat_copied">Copied</string>
+    <string name="chat_retry">Ask again</string>
+    <string name="chat_share">Share</string>
+    <string name="chat_delete">Delete chat</string>
+    <string name="chat_thought_for">Thought · %1$d s</string>
+    <string name="chat_thinking">Lain is thinking…</string>
+    <string name="chat_stopped">Stopped</string>
+    <string name="chat_loading_brain">Waking up the brain…</string>
+    <string name="chat_brain_ready">On this phone</string>
+    <string name="chat_history">Chats</string>
+    <string name="chat_history_empty">Your chats will show up here.</string>
+    <string name="chat_today">Today</string>
+    <string name="chat_earlier">Earlier</string>
+    <string name="chat_error_load">The brain could not start. Try restarting the app.</string>
+    <string name="chat_error_context">This chat is too long for the brain. Start a new chat.</string>
+    <string name="chat_error_generation">Something went wrong. Ask again?</string>
+    <string name="chat_error_no_native">This build has no AI engine.</string>
+    <string name="chat_search">Search chats</string>
+    <string name="chat_search_clear">Clear search</string>
+    <string name="chat_search_empty">No chat matches.</string>
+    <string name="chat_group_pinned">Pinned</string>
+    <string name="chat_group_yesterday">Yesterday</string>
+    <string name="chat_group_week">Last 7 days</string>
+    <string name="chat_group_older">Older</string>
+    <string name="chat_more">More</string>
+    <string name="chat_pin">Pin</string>
+    <string name="chat_unpin">Unpin</string>
+    <string name="chat_rename">Rename</string>
+    <string name="chat_rename_save">Save name</string>
+    <string name="chat_cancel">Cancel</string>
+    <string name="chat_delete_short">Delete</string>
+    <string name="chat_delete_confirm">Delete this chat? This can’t be undone.</string>
+    <string name="chat_delete_yes">Delete</string>
+    <string name="chat_loading_brain_progress">Waking up the brain… %1$d %%</string>
+    <string name="chat_brain_missing">Brain not downloaded yet</string>
+    <string name="chat_brain_banner">Lain still needs her brain to answer (about 1 GB, best on Wi-Fi).</string>
+    <string name="chat_brain_get">Get it</string>
+    <string name="chat_brain_later">Later</string>
+    <string name="chat_no_brain_hint">Lain can answer once his brain is on your phone.</string>
+    <string name="chat_edit">Edit</string>
+    <string name="chat_editing">Editing your message</string>
+    <string name="chat_edit_cancel">Stop editing</string>
+    <string name="chat_tool_calculate">Calculator</string>
+    <string name="chat_tool_weather">Weather</string>
+    <string name="chat_tool_wikipedia">Wikipedia</string>
+    <string name="chat_tool_news">News</string>
+    <string name="chat_tool_search">Search</string>
+    <string name="chat_tool_read_page">Page</string>
+    <string name="chat_tool_pages">Pages</string>
+    <!-- T-280: pages of a search are loading, their number is not known yet -->
+    <string name="chat_tool_reading_pages_any">reading pages…</string>
+    <plurals name="chat_tool_reading_pages">
+        <item quantity="one">reading %d page…</item>
+        <item quantity="other">reading %d pages…</item>
+    </plurals>
+    <plurals name="chat_tool_read_pages">
+        <item quantity="one">read %d page</item>
+        <item quantity="other">read %d pages</item>
+    </plurals>
+    <string name="chat_tool_wiki_to_web">Wikipedia had nothing → searching the web</string>
+    <string name="chat_tool_web_to_wiki">nothing on the web → Wikipedia</string>
+    <string name="chat_tool_news_to_web">The news feeds had nothing → searching the web</string>
+    <string name="chat_tool_limit">enough searching</string>
+    <string name="chat_tool_time_up">time’s up</string>
+    <string name="chat_tool_stopped">stopped</string>
+    <string name="chat_tool_notes">Notes: %1$s from %2$s</string>
+    <plurals name="chat_tool_facts">
+        <item quantity="one">%d fact</item>
+        <item quantity="other">%d facts</item>
+    </plurals>
+    <plurals name="chat_tool_sources">
+        <item quantity="one">%d source</item>
+        <item quantity="other">%d sources</item>
+    </plurals>
+    <string name="chat_research_clock">%1$s of %2$s</string>
+    <string name="chat_research_clock_label">Research time</string>
+    <string name="chat_tool_other">Tool</string>
+    <string name="chat_tool_alarm">Alarm</string>
+    <string name="chat_tool_timer">Timer</string>
+    <string name="chat_tool_event">Calendar</string>
+    <string name="chat_tool_route">Route</string>
+    <string name="chat_tool_remember">Remembered</string>
+    <string name="chat_tool_failed">didn’t work</string>
+    <string name="chat_tool_quoted">“%1$s”</string>
+    <string name="chat_tool_unreachable">service not reachable right now</string>
+    <string name="chat_tool_timeout">took too long</string>
+    <string name="chat_tool_not_found">nothing found</string>
+    <string name="chat_tool_unclear">request unclear</string>
+    <string name="chat_tool_no_place">no place given</string>
+    <string name="chat_tool_offline">you’re offline</string>
+    <string name="chat_tool_ask_first">asks first</string>
+    <string name="chat_tool_search_off">web search is off</string>
+    <string name="chat_tool_running">looking it up…</string>
+    <string name="chat_sources">Sources</string>
+    <string name="chat_online">Online</string>
+    <string name="chat_online_hint">Lain is fetching something from the internet</string>
+    <string name="chat_good_answer">Good answer</string>
+    <string name="chat_bad_answer">Not a good answer</string>
+    <string name="chat_mode_auto">Auto</string>
+    <string name="chat_mode_fast">Fast</string>
+    <string name="chat_mode_thorough">Thorough</string>
+    <!-- T-084 thinking picker in the message box -->
+    <string name="chat_mode_auto_hint">Lain decides for herself</string>
+    <string name="chat_mode_fast_hint">Answers right away, without thinking</string>
+    <string name="chat_mode_thorough_hint">Thinks longer, for hard questions</string>
+    <string name="chat_mode_button">Thinking: %1$s. Tap to change</string>
+    <string name="chat_mode_selected">%1$s, selected</string>
+    <!-- T-011 empty chat -->
+    <string name="chat_hello_morning">Good morning,</string>
+    <string name="chat_hello_day">Hello,</string>
+    <string name="chat_hello_evening">Good evening,</string>
+    <string name="chat_hello_question">what can I do for you?</string>
+    <!-- T-085 long texts -->
+    <string name="chat_show_more">Show more</string>
+    <string name="chat_show_less">Show less</string>
+    <string name="chat_scroll_down">Jump to the newest message</string>
+    <string name="chat_lain_label">Lain. Tap her, drag her around or hold her.</string>
+    <!-- T-091: start page suggestions, "icon|text", one line each; shuffled on every start, rotating every 6 s -->
+    <string-array name="chat_suggestions">
+        <item>sparkles|Tell me a joke</item>
+        <item>leaf|Fun fact about mushrooms</item>
+        <item>bubble|Help me with an email</item>
+        <item>recycle|Give me an eco tip</item>
+        <item>heart|Recipe with three ingredients</item>
+        <item>bulb|Explain photosynthesis</item>
+        <item>weather|Weather tomorrow?</item>
+        <item>book|Who was Ada Lovelace?</item>
+        <item>phone|Set an alarm for 7</item>
+        <item>calendar|Help me plan my day</item>
+        <item>recycle|Ideas to use less plastic</item>
+        <item>sparkles|Write a tiny poem</item>
+        <item>gift|Gift idea for grandma</item>
+        <item>calc|What is 15 % of 80?</item>
+        <item>leaf|Why are leaves green?</item>
+        <item>heart|What can I cook with lentils?</item>
+        <item>book|Explain black holes</item>
+        <item>bulb|Study tips for maths</item>
+        <item>bubble|Write a kind no-thanks</item>
+        <item>sparkles|Invent a fantasy animal</item>
+        <item>leaf|Fun fact about bees</item>
+        <item>weather|Do I need an umbrella?</item>
+        <item>phone|Timer for 10 minutes</item>
+        <item>book|Wikipedia on oak trees</item>
+        <item>recycle|Save power at home</item>
+        <item>heart|Breakfast without sugar</item>
+        <item>bulb|Explain compound interest</item>
+        <item>sparkles|Give me a riddle</item>
+        <item>calendar|Plan a study week</item>
+        <item>bubble|Help with a job letter</item>
+        <item>leaf|How long do trees live?</item>
+        <item>globe|What\'s in the news?</item>
+        <item>gift|Ideas for a game night</item>
+        <item>heart|Vegan dinner idea</item>
+        <item>book|Explain the moon</item>
+        <item>bulb|How to learn vocabulary</item>
+        <item>recycle|What goes in compost?</item>
+        <item>sparkles|Write a short story</item>
+        <item>calc|2.5 miles in km</item>
+        <item>leaf|Fun fact about octopuses</item>
+        <item>weather|Weekend weather?</item>
+        <item>phone|Event tomorrow at 3 pm</item>
+        <item>bubble|Write a thank-you note</item>
+        <item>heart|Tips to fall asleep</item>
+        <item>book|Who invented the bicycle?</item>
+        <item>bulb|Explain AI simply</item>
+        <item>recycle|Make clothes last longer</item>
+        <item>sparkles|A pun about potatoes</item>
+        <item>calendar|Packing list for a trip</item>
+        <item>gift|Craft idea with old paper</item>
+        <item>leaf|Why do leaves fall?</item>
+        <item>heart|Snack idea for work</item>
+        <item>book|Explain rainbows</item>
+        <item>bulb|Trick to remember planets</item>
+        <item>recycle|Save water in the shower</item>
+        <item>sparkles|Tell me a dad joke</item>
+        <item>globe|New in science</item>
+        <item>phone|Directions to a park</item>
+        <item>calc|Days until Christmas?</item>
+        <item>leaf|Fun fact about moss</item>
+        <item>bubble|Help me say sorry</item>
+        <item>heart|Ideas for a picnic</item>
+        <item>book|How do volcanoes work?</item>
+        <item>bulb|Explain fractions</item>
+        <item>sparkles|Give me a compliment</item>
+        <item>recycle|Tips against food waste</item>
+    </string-array>
+    <!-- T-098: the secret 2048 game behind Lain -->
+    <string name="game_close">Close game</string>
+    <string name="game_score">Score</string>
+    <string name="game_best">Best</string>
+    <string name="game_hint">Swipe to slide the tiles. Equal numbers merge.</string>
+    <string name="game_new">New game</string>
+    <string name="game_undo">Undo</string>
+    <string name="game_board">Game board, %1$d points</string>
+    <string name="game_won_title">You made 2048!</string>
+    <string name="game_won_body">Lain is really proud of you.</string>
+    <string name="game_keep">Keep playing</string>
+    <string name="game_lost_title">No more moves</string>
+    <string name="game_lost_body">Lain believes in you. One more round?</string>
+    <string name="game_try">Try again</string>
+    <string name="chat_status_waiting">Lain is reading your message…</string>
+    <string name="chat_status_writing">Lain is writing…</string>
+    <string name="chat_status_thought">Thought it over</string>
+    <string name="chat_lain_looking">Lain is looking it up…</string>
+    <string name="chat_dev_stats">%1$s tokens/s · first token after %2$s s</string>
+    <string name="chat_dev_copy_debug">Copy debug info</string>
+    <string name="chat_brain_picker_open">choose brain</string>
+    <string name="chat_brain_picker_title">Lain’s brain</string>
+    <string name="chat_brain_size_small">Quick brain</string>
+    <string name="chat_brain_size_medium">Balanced brain</string>
+    <string name="chat_brain_size_large">Smart brain</string>
+    <string name="chat_brain_strong">Big brain · for strong phones</string>
+    <string name="chat_brain_detail">%1$s · %2$s</string>
+    <string name="chat_brain_not_installed">Not on your phone yet · %1$s</string>
+    <string name="chat_brain_recommended">Recommended for your phone</string>
+    <string name="chat_brain_get_more">More brains in Models &amp; packs</string>
+    <string name="chat_brain_own_active">Your own model from developer mode is in use right now.</string>
+    <!-- T-056 private chat, T-054 export -->
+    <string name="chat_private_title">Private chat</string>
+    <string name="chat_private_start">Start a private chat</string>
+    <string name="chat_private_end">End private chat</string>
+    <string name="chat_private_on">On</string>
+    <string name="chat_private_off">Off</string>
+    <string name="chat_private_banner">Private chat: not saved, not searchable, and deleted when you leave it.</string>
+    <string name="chat_private_end_short">End</string>
+    <string name="chat_export">Export</string>
+    <string name="chat_export_pdf_share">Share as PDF</string>
+    <string name="chat_export_pdf_save">Save as PDF</string>
+    <string name="chat_export_md_share">Share as Markdown</string>
+    <string name="chat_export_md_save">Save as Markdown</string>
+    <string name="chat_export_share_title">Share chat</string>
+    <string name="chat_export_saved">Saved</string>
+    <string name="chat_export_failed">Export didn’t work</string>
+    <string name="chat_export_you">You</string>
+    <string name="chat_export_line">Chat from %1$s · exported from Lain</string>
+    <string name="chat_export_sources">Sources</string>
+    <string name="chat_export_page">Page %1$d of %2$d</string>
+    <string name="chat_export_untitled">Chat</string>
+    <!-- T-057 versions (branches) and waiting messages -->
+    <string name="chat_branch_position">Version %1$d of %2$d</string>
+    <string name="chat_branch_previous">Previous version</string>
+    <string name="chat_branch_next">Next version</string>
+    <string name="chat_queued">waiting</string>
+    <string name="chat_queued_described">Waiting: %1$s</string>
+    <string name="chat_queued_cancel">Don\'t send</string>
+    <string name="chat_send_queue">Send after the answer</string>
+    <!-- T-058 scroll pill -->
+    <string name="chat_new_answer">New answer</string>
+    <string name="chat_scroll_down_new">New answer, jump down</string>
+    <!-- Häppchen 10: dictation (T-140) and read aloud (T-141) -->
+    <string name="chat_mic">Dictate</string>
+    <string name="chat_mic_hint">Dictate: tap to start and tap again to stop, or press and hold</string>
+    <string name="chat_mic_stop">Finish dictation</string>
+    <string name="chat_dictation_cancel">Cancel dictation</string>
+    <string name="chat_dictation_done">Done</string>
+    <string name="chat_dictation_listening">Lain is listening</string>
+    <string name="chat_dictation_writing">Lain is writing it down…</string>
+    <string name="chat_dictation_no_speech">I didn\'t hear anything. Try again a bit louder.</string>
+    <string name="chat_dictation_no_mic">The mic isn\'t free right now.</string>
+    <string name="chat_dictation_engine">Dictation didn\'t work. If this keeps happening, download the speech pack again.</string>
+    <string name="chat_mic_permission">To dictate, Lain needs your mic. Lain only listens while you want – the recording stays on your phone and is gone right after.</string>
+    <string name="chat_mic_allow">Allow</string>
+    <string name="chat_mic_denied">The mic is off for Lain. You can allow it in your phone\'s settings.</string>
+    <string name="chat_mic_open_settings">Settings</string>
+    <string name="chat_voice_pack">For dictation Lain downloads the %1$s speech pack once (%2$s). After that it works without internet.</string>
+    <string name="chat_voice_pack_get">Download</string>
+    <string name="chat_voice_pack_loading">Downloading speech pack… %1$d %%</string>
+    <string name="chat_voice_pack_ready">Dictation is ready. Tap the mic.</string>
+    <string name="chat_voice_pack_failed">The download didn\'t work.</string>
+    <string name="chat_voice_pack_retry">Try again</string>
+    <string name="chat_voice_close">Close</string>
+    <string name="chat_voice_lang_de">German</string>
+    <string name="chat_voice_lang_en">English</string>
+    <string name="chat_read_aloud">Read aloud</string>
+    <string name="chat_read_stop">Stop reading</string>
+    <string name="chat_read_failed">Your phone has no voice for this language. You can add one in Android settings under text-to-speech.</string>
+    <string name="chat_read_code">Code block skipped</string>
+    <string name="chat_read_formula">Formula skipped</string>
+    <string name="chat_brain_optional">Omni brain · optional</string>
+    <string name="chat_mode_fast_hint_nothink">Answers right away, with little research</string>
+    <string name="chat_mode_thorough_hint_nothink">More research steps for hard questions (this brain does not think out loud)</string>
+    <string name="chat_source_chip">Source %1$d: %2$s</string>
+    <string name="chat_sources_open">expanded</string>
+    <string name="chat_sources_closed">collapsed</string>
+    <!-- T-280: thinking and tool steps fold into one line -->
+    <string name="chat_expand">expand</string>
+    <string name="chat_collapse">collapse</string>
+    <string name="chat_expanded">expanded</string>
+    <string name="chat_collapsed">collapsed</string>
+    <plurals name="chat_tools_used">
+        <item quantity="one">%1$d tool used</item>
+        <item quantity="other">%1$d tools used</item>
+    </plurals>
+</resources>

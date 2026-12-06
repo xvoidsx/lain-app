@@ -1,0 +1,255 @@
+package app.lain.ui.components
+
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import app.lain.ui.motion.LocalReduceMotion
+import app.lain.ui.motion.rememberHainHaptics
+import app.lain.ui.theme.HainLevel
+import app.lain.ui.theme.LocalHainColors
+import app.lain.ui.theme.LocalHainShapes
+import app.lain.ui.theme.LocalHainSpacing
+import app.lain.ui.theme.LocalHainTypography
+import app.lain.ui.theme.hainSurface
+
+/**
+ * Text button (T-011): a domed capsule. Primary = Lain green with a clear inner gradient, a light
+ * top edge and a soft green shadow; dark = the same dome in almost black; secondary = raised white
+ * pill; ghost = text only. All press in (scale 0.96) with a light tick.
+ */
+@Composable
+fun HainButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    style: HainButtonStyle = HainButtonStyle.PRIMARY,
+    enabled: Boolean = true,
+) {
+    val colors = LocalHainColors.current
+    val shape = LocalHainShapes.current.button
+    val spacing = LocalHainSpacing.current
+    val fg =
+        when (style) {
+            HainButtonStyle.PRIMARY -> colors.onAccent
+            HainButtonStyle.DARK -> colors.bg
+            HainButtonStyle.SECONDARY -> colors.text
+            HainButtonStyle.GHOST -> colors.accent
+        }
+    val interaction = remember { MutableInteractionSource() }
+    val scale = pressScale(interaction)
+    val haptics = rememberHainHaptics()
+    Box(
+        modifier =
+            modifier
+                .graphicsLayer {
+                    scaleX = scale.value
+                    scaleY = scale.value
+                }.defaultMinSize(minHeight = 52.dp)
+                .alpha(if (enabled) 1f else DISABLED_ALPHA)
+                .then(
+                    when (style) {
+                        HainButtonStyle.PRIMARY -> Modifier.dome(colors.accent, shape)
+                        HainButtonStyle.DARK -> Modifier.dome(colors.text, shape)
+                        HainButtonStyle.SECONDARY -> Modifier.hainSurface(HainLevel.RAISED, shape)
+                        HainButtonStyle.GHOST -> Modifier.clip(shape)
+                    },
+                ).clickable(
+                    interactionSource = interaction,
+                    indication = null,
+                    enabled = enabled,
+                    role = Role.Button,
+                    onClick = {
+                        if (style != HainButtonStyle.GHOST) haptics.tick()
+                        onClick()
+                    },
+                ).padding(horizontal = spacing.lg, vertical = spacing.md),
+        contentAlignment = Alignment.Center,
+    ) {
+        BasicText(
+            text,
+            style = LocalHainTypography.current.button.copy(color = fg, textAlign = TextAlign.Center),
+        )
+    }
+}
+
+/**
+ * Filled button surface in [color] (buttons, send, the Lain knob): flat, Lichtung style
+ * (docs/design/STYLE_OPTIONS.md), no sheen, no gradient and no shadow. [elevation] stays for the call sites.
+ */
+@Suppress("UnusedParameter", "UNUSED_PARAMETER")
+@Composable
+fun Modifier.dome(
+    color: Color,
+    shape: Shape,
+    elevation: Dp = DOME_ELEVATION.dp,
+): Modifier = clip(shape).background(color, shape)
+
+/** Press-in spring (scale 0.96) shared by every tappable dome; still with reduced motion. */
+@Composable
+fun pressScale(interaction: MutableInteractionSource): State<Float> {
+    val pressed by interaction.collectIsPressedAsState()
+    val reduce = LocalReduceMotion.current
+    return animateFloatAsState(
+        if (pressed && !reduce) PRESSED_SCALE else 1f,
+        spring(dampingRatio = PRESS_DAMPING, stiffness = PRESS_STIFFNESS),
+        label = "press",
+    )
+}
+
+/** Round domed icon button (send, Lain knob): [color] dome, white icon, presses in with a tick. */
+@Suppress("LongParameterList") // optional styling parameters with defaults
+@Composable
+fun DomeIconButton(
+    icon: Painter,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    color: Color = LocalHainColors.current.accent,
+    tint: Color = LocalHainColors.current.onAccent,
+    enabled: Boolean = true,
+    size: Dp = 44.dp,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val scale = pressScale(interaction)
+    val haptics = rememberHainHaptics()
+    val c = LocalHainColors.current
+    // disabled: a quiet grey dome instead of a washed-out green one
+    val fill = if (enabled) color else c.surfaceHigh
+    Box(
+        modifier
+            .graphicsLayer {
+                scaleX = scale.value
+                scaleY = scale.value
+            }.size(size)
+            .dome(fill, CircleShape, if (enabled) DOME_ELEVATION.dp else 0.dp)
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                enabled = enabled,
+                role = Role.Button,
+                onClickLabel = contentDescription,
+                onClick = {
+                    haptics.send()
+                    onClick()
+                },
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            icon,
+            contentDescription,
+            colorFilter = ColorFilter.tint(if (enabled) tint else c.icon),
+            modifier = Modifier.size(size * ICON_SHARE),
+        )
+    }
+}
+
+/** Round icon button with a 20 dp Lucide icon and a 48 dp touch target (T-236). */
+@Suppress("LongParameterList") // optional styling parameters with defaults
+@Composable
+fun HainIconButton(
+    icon: Painter,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color = LocalHainColors.current.text,
+    background: Color = Color.Transparent,
+    enabled: Boolean = true,
+    iconSize: Dp = 20.dp,
+) {
+    Box(
+        modifier =
+            modifier
+                // T-236: 48 dp touch target everywhere (Android guidelines), the icon stays small
+                .size(ICON_BUTTON_TOUCH.dp)
+                .alpha(if (enabled) 1f else DISABLED_ALPHA)
+                .clip(LocalHainShapes.current.composer)
+                .background(background)
+                .clickable(enabled = enabled, role = Role.Button, onClickLabel = contentDescription, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            painter = icon,
+            contentDescription = contentDescription,
+            colorFilter = ColorFilter.tint(tint),
+            modifier = Modifier.size(iconSize),
+        )
+    }
+}
+
+/** Row used by drawers and lists: icon + label, rounded row shape, [selected] = soft grey fill. */
+@Suppress("LongParameterList") // optional selection and long press with defaults
+@Composable
+fun HainMenuRow(
+    icon: Painter?,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    onLongClick: (() -> Unit)? = null,
+) {
+    val colors = LocalHainColors.current
+    val spacing = LocalHainSpacing.current
+    Row(
+        modifier =
+            modifier
+                .clip(LocalHainShapes.current.row)
+                .background(if (selected) colors.surface else Color.Transparent)
+                // T-104: a long press opens the row's menu (chats in the drawer)
+                .combinedClickable(onLongClick = onLongClick, onClick = onClick)
+                .padding(horizontal = spacing.md, vertical = spacing.md),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) {
+            Image(icon, null, colorFilter = ColorFilter.tint(colors.icon), modifier = Modifier.size(20.dp))
+            Box(Modifier.size(spacing.md))
+        }
+        BasicText(
+            label,
+            style = LocalHainTypography.current.body.copy(color = colors.text),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+internal const val DISABLED_ALPHA = 0.4f
+
+private const val PRESSED_SCALE = 0.96f
+private const val PRESS_DAMPING = 0.5f
+private const val PRESS_STIFFNESS = 600f
+private const val DOME_ELEVATION = 8
+private const val ICON_SHARE = 0.45f
+
+/** Touch size of [HainIconButton] (T-236: ≥ 48 dp). */
+const val ICON_BUTTON_TOUCH = 48

@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "lfm3-1.7b-qad-q4_0",
+      "name": "LFM3 1.7B",
+      "kind": "brain",
+      "lang": [
+        "de",
+        "en",
+        "fr",
+        "es",
+        "it",
+        "pt",
+        "nl",
+        "pl"
+      ],
+      "files": [
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-QAD-Q4_0.gguf",
+          "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+          "size": 1049615680
+        }
+      ],
+      "min_ram_gb": 4,
+      "licence": "LFM Open License v1.0",
+      "licence_url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/blob/main/LICENSE",
+      "default": true
+    },
+    {
+      "id": "lfm3-omni-2b-q4_0",
+      "name": "LFM3-Omni 2B",
+      "kind": "brain",
+      "tier": "optional",
+      "lang": [
+        "de",
+        "en",
+        "fr",
+        "es",
+        "it",
+        "pt",
+        "nl",
+        "pl"
+      ],
+      "files": [
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/d508b88f08a5b4286f2d2805a6a8d69a0ff44c72/LFM3-Omni-2B-Q4_0.gguf",
+          "sha256": "6d2273a383b92dd7c5db0eb4c8dfeae13e805b485a6621c4b391ae179c2b5f28",
+          "size": 1049617920
+        }
+      ],
+      "min_ram_gb": 4,
+      "licence": "LFM Open License v1.0",
+      "licence_url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/blob/d508b88f08a5b4286f2d2805a6a8d69a0ff44c72/LICENSE",
+      "default": false
+    },
+    {
+      "id": "jan-v3.5-4b-q4_k_m",
+      "name": "Jan-v3.5 4B",
+      "kind": "brain",
+      "tier": "strong",
+      "lang": [
+        "de",
+        "en"
+      ],
+      "files": [
+        {
+          "url": "https://huggingface.co/janhq/Jan-v3.5-4B-gguf/resolve/2b0fcab0066198e78f7c004a0815179fbce13985/Jan-v3.5-4B-Q4_K_M.gguf",
+          "sha256": "2f5305d93100ad9105eeb47c45ef1af99ba6d568c734fc267b0628b3be41c07a",
+          "size": 2716066656
+        }
+      ],
+      "min_ram_gb": 8,
+      "recommend_ram_gb": 12,
+      "licence": "Apache-2.0",
+      "licence_url": "https://huggingface.co/janhq/Jan-v3.5-4B-gguf/blob/2b0fcab0066198e78f7c004a0815179fbce13985/README.md",
+      "default": false
+    },
+    {
+      "id": "moonshine-small-de",
+      "name": "Moonshine Small (Deutsch)",
+      "kind": "stt",
+      "lang": [
+        "de"
+      ],
+      "files": [
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-de-ONNX/resolve/5d6dadcd2d3b9a53fcde00a8793950d2b222cac3/frontend.onnx",
+          "sha256": "24bc8abea5a3ead9c9015fbbd23f4f75141636420b3bef1a73f713334449ce87",
+          "size": 30966660
+        },
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-de-ONNX/resolve/5d6dadcd2d3b9a53fcde00a8793950d2b222cac3/encoder_int8.onnx",
+          "sha256": "b248453ec40b7ce0e7daaa4951e7f49d88f5b728c94d60c1fe6c6ba79a15edc6",
+          "size": 44581925
+        },
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-de-ONNX/resolve/5d6dadcd2d3b9a53fcde00a8793950d2b222cac3/adapter_int8.onnx",
+          "sha256": "5eb364c1bdf7c15986060ed430d0e7a34dcf6be98ff5879276984f7effaea437",
+          "size": 10485642
+        },
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-de-ONNX/resolve/5d6dadcd2d3b9a53fcde00a8793950d2b222cac3/cross_kv_int8.onnx",
+          "sha256": "39c78b9ec152cb287b0b3ebe49ca76fdc529ff0a8df97b25b7ba311f0e098996",
+          "size": 5352766
+        },
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-de-ONNX/resolve/5d6dadcd2d3b9a53fcde00a8793950d2b222cac3/decoder_kv_int8.onnx",
+          "sha256": "2dfc3edb698f8ceeaba3442231e6bc99fcaa239d1337835d85db08a486ca9935",
+          "size": 73614909
+        },
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-de-ONNX/resolve/5d6dadcd2d3b9a53fcde00a8793950d2b222cac3/tokenizer.json",
+          "sha256": "983ec5f1b76300b74be6a764edc034a16e2912c38a8a8c0e4d51af355b6b755d",
+          "size": 588216
+        },
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-de-ONNX/resolve/5d6dadcd2d3b9a53fcde00a8793950d2b222cac3/streaming_config.json",
+          "sha256": "98ba8ada00cdb554076e9ba13fd02fd72bd69e83ae98e1ded6654e076143a782",
+          "size": 985
+        }
+      ],
+      "min_ram_gb": 3,
+      "licence": "MIT",
+      "licence_url": "https://huggingface.co/moonshine-ai/moonshine-streaming-small-de",
+      "default": false
+    },
+    {
+      "id": "moonshine-small-en",
+      "name": "Moonshine Small (English)",
+      "kind": "stt",
+      "lang": [
+        "en"
+      ],
+      "files": [
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-ONNX/resolve/dafc41f7b33daa11c0b19866e90eb493e98650c1/frontend.onnx",
+          "sha256": "51647f2bc7c2898238f6c9ac1f024b6e5d872d0e869a7945501612de7caec05a",
+          "size": 30966660
+        },
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-ONNX/resolve/dafc41f7b33daa11c0b19866e90eb493e98650c1/encoder_int8.onnx",
+          "sha256": "6e6d4fb82b0a451dcf8eab34c7d5f5380ac74f8eabacce00c99585f3dc6a750b",
+          "size": 44581925
+        },
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-ONNX/resolve/dafc41f7b33daa11c0b19866e90eb493e98650c1/adapter_int8.onnx",
+          "sha256": "c9e4a19fa3691ad4b186914c4c6dd6262421ad0d828b76559ddf021abed3c601",
+          "size": 10485642
+        },
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-ONNX/resolve/dafc41f7b33daa11c0b19866e90eb493e98650c1/cross_kv_int8.onnx",
+          "sha256": "fefeaf66e51c9d4873e8783498dd2da653ccafad1861f85818f57b2f7ae07c0b",
+          "size": 5352766
+        },
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-ONNX/resolve/dafc41f7b33daa11c0b19866e90eb493e98650c1/decoder_kv_int8.onnx",
+          "sha256": "69aea70bf98141df19c0aa6e1c767dfd4af98a061ee8e8617d6e11c51b59a3e5",
+          "size": 115557953
+        },
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-ONNX/resolve/dafc41f7b33daa11c0b19866e90eb493e98650c1/tokenizer.json",
+          "sha256": "28bbc54a47dfa33673affa26010f23ac452685b18c76e81451d9b3ea25a54d54",
+          "size": 1676069
+        },
+        {
+          "url": "https://huggingface.co/Masterx/moonshine-streaming-small-ONNX/resolve/dafc41f7b33daa11c0b19866e90eb493e98650c1/streaming_config.json",
+          "sha256": "fda84379b298d41b62c8fccf191714541f6a8cb2baec5b96d62319d59c1beee6",
+          "size": 985
+        }
+      ],
+      "min_ram_gb": 3,
+      "licence": "MIT",
+      "licence_url": "https://huggingface.co/moonshine-ai/moonshine-streaming-small",
+      "default": false
+    },
+    {
+      "id": "lfm2.5-embedding-350m-q4_0",
+      "name": "LFM2.5 Embedding 350M",
+      "kind": "embed",
+      "lang": ["de", "en", "fr", "es", "it", "pt", "nl", "pl"],
+      "files": [
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M-GGUF/resolve/main/LFM2.5-Embedding-350M-Q4_0.gguf",
+          "sha256": "08bb9bfdfb516146b7aeb6d51994206b38e8b31c9e6e66a7bdcebbbc0afa3cea",
+          "size": 219308800
+        }
+      ],
+      "min_ram_gb": 3,
+      "licence": "LFM Open License v1.0",
+      "licence_url": "https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M-GGUF/blob/main/LICENSE"
+    },
+    {
+      "id": "wikipedia-de-top-mini",
+      "name": "Wikipedia Deutsch · Top",
+      "kind": "knowledge",
+      "lang": [
+        "de"
+      ],
+      "files": [
+        {
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_de_top_mini_2026-10.zim",
+          "sha256": "4ce9bfd5140d811535c2f0d7bdc84b3dbb6d01d7a6f4f111d8d0f2e8e815bcef",
+          "size": 136444709
+        }
+      ],
+      "min_ram_gb": 2,
+      "licence": "CC BY-SA 4.0 (Wikipedia), packaged by Kiwix",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wikipedia-en-top-mini",
+      "name": "Wikipedia English · Top",
+      "kind": "knowledge",
+      "lang": [
+        "en"
+      ],
+      "files": [
+        {
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_mini_2026-09.zim",
+          "sha256": "9e75b5f03b4ff61864772d811bd9715c9cdc27a429229abb779aaa3cc3aa8e05",
+          "size": 296858160
+        }
+      ],
+      "min_ram_gb": 2,
+      "licence": "CC BY-SA 4.0 (Wikipedia), packaged by Kiwix",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wikipedia-en-top1m-mini",
+      "name": "Wikipedia English · 1 million",
+      "kind": "knowledge",
+      "lang": [
+        "en"
+      ],
+      "files": [
+        {
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top1m_mini_2026-04.zim",
+          "sha256": "56b963ffb5f5246da10cf87d1bdbaaad457b39e3b766d52844ccd1aab3a49a34",
+          "size": 3022411034
+        }
+      ],
+      "min_ram_gb": 2,
+      "licence": "CC BY-SA 4.0 (Wikipedia), packaged by Kiwix",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wikipedia-de-all-mini",
+      "name": "Wikipedia Deutsch · alle",
+      "kind": "knowledge",
+      "lang": [
+        "de"
+      ],
+      "files": [
+        {
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_de_all_mini_2026-10.zim",
+          "sha256": "0e281a87af92a798297fc671f8b37004cb7874ac051e13876b7335be96649e59",
+          "size": 4686161304
+        }
+      ],
+      "min_ram_gb": 2,
+      "licence": "CC BY-SA 4.0 (Wikipedia), packaged by Kiwix",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ]
+}
