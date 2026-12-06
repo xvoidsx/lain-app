@@ -10,7 +10,6 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -40,7 +39,7 @@ data class NewsCardItem(
 /**
  * Headlines the `news` tool found, under the answer (NEWS.md §4): headline, source and time, a
  * small "Paywall" badge, and a tap opens the article (only on the user's tap, never by itself).
- * Shows at most [maxItems]; the rest is counted ("+3 weitere").
+ * Shows at most [maxItems]; the rest is counted ("+3 more").
  */
 @Composable
 fun NewsCard(
@@ -53,10 +52,9 @@ fun NewsCard(
     if (items.isEmpty()) return
     val colors = LocalHainColors.current
     val type = LocalHainTypography.current
-    val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     HainCard(modifier.padding(top = LocalHainSpacing.current.sm), title = stringResource(R.string.cards_news_title)) {
         items.take(maxItems).forEach { item ->
-            NewsCardRow(item, NewsTime.label(item.publishedAt, now, ZoneId.systemDefault(), locale), onOpen)
+            NewsCardRow(item, NewsTime.label(item.publishedAt, now, ZoneId.systemDefault()), onOpen)
         }
         val more = items.size - maxItems
         if (more > 0) {
@@ -118,13 +116,12 @@ fun PaywallBadge(modifier: Modifier = Modifier) {
     )
 }
 
-/** Short time of a headline: "17:30" today, else "4. Nov." / "4 Nov". */
+/** Short time of a headline: "17:30" today, else "4 Nov" (always English). */
 object NewsTime {
     fun label(
         publishedAt: Long?,
         now: Long,
         zone: ZoneId,
-        locale: Locale,
     ): String? {
         val at = publishedAt?.let { Instant.ofEpochMilli(it).atZone(zone) } ?: return null
         val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
@@ -133,7 +130,7 @@ object NewsTime {
                 at.toLocalDate() == today -> "HH:mm"
                 else -> "d MMM"
             }
-        return DateTimeFormatter.ofPattern(pattern, locale).format(at)
+        return DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH).format(at)
     }
 }
 

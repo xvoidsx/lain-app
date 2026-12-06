@@ -42,7 +42,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
@@ -69,7 +68,6 @@ import app.lain.ui.theme.LocalHainColors
 import app.lain.ui.theme.LocalHainSpacing
 import app.lain.ui.theme.LocalHainTypography
 import java.time.ZoneId
-import java.util.Locale
 
 /** What the news screen can do; the screen itself keeps no state but the open page. */
 @Suppress("LongParameterList") // one callback per action
@@ -279,7 +277,6 @@ private fun NewsList(
 ) {
     val spacing = LocalHainSpacing.current
     val zone = ZoneId.systemDefault()
-    val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     val glass = rememberHainGlassState()
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + BAR.dp
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + spacing.xl
@@ -326,7 +323,7 @@ private fun NewsList(
                     item(key = "hero/${hero.feedId}/${hero.guid}") {
                         HeroCard(
                             hero,
-                            NewsTime.label(hero.published, now, zone, locale),
+                            NewsTime.label(hero.published, now, zone),
                             actions,
                             Modifier.padding(bottom = spacing.sm),
                         )
@@ -341,7 +338,7 @@ private fun NewsList(
                         Column {
                             NewsCard(
                                 item = item,
-                                time = NewsTime.label(item.published, now, zone, locale),
+                                time = NewsTime.label(item.published, now, zone),
                                 pictures = pictures,
                                 selected = item.guid == selected,
                                 actions = actions,

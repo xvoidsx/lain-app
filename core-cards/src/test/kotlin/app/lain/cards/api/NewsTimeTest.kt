@@ -5,7 +5,6 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 import java.time.Instant
 import java.time.ZoneId
-import java.util.Locale
 
 /** T-072: the short time on the NewsCard. */
 class NewsTimeTest {
@@ -14,17 +13,16 @@ class NewsTimeTest {
 
     @Test fun todayShowsTheClock() {
         val at = Instant.parse("2026-11-04T08:05:00Z").toEpochMilli()
-        assertEquals("09:05", NewsTime.label(at, now, zone, Locale.GERMAN))
+        assertEquals("09:05", NewsTime.label(at, now, zone))
     }
 
     @Test fun earlierDaysShowTheDate() {
         val at = Instant.parse("2026-11-02T08:05:00Z").toEpochMilli()
-        // English only: every locale gets the "d MMM" format now (was "2. Nov." for German)
-        assertEquals("2 Nov", NewsTime.label(at, now, zone, Locale.GERMAN))
-        assertEquals("2 Nov", NewsTime.label(at, now, zone, Locale.ENGLISH))
+        // English only: the date is always "2 Nov", whatever the phone's language
+        assertEquals("2 Nov", NewsTime.label(at, now, zone))
     }
 
     @Test fun noDateNoLabel() {
-        assertNull(NewsTime.label(null, now, zone, Locale.ENGLISH))
+        assertNull(NewsTime.label(null, now, zone))
     }
 }

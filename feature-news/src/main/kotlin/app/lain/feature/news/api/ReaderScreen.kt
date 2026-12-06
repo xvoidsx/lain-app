@@ -95,7 +95,6 @@ import app.lain.ui.theme.LocalHainSpacing
 import app.lain.ui.theme.LocalHainTypography
 import app.lain.ui.theme.hainSurface
 import java.time.ZoneId
-import java.util.Locale
 
 /** Colours of the reading view for a [ReaderTheme] (T-076). */
 internal data class ReaderColors(
@@ -272,8 +271,7 @@ private fun ArticleHead(
     modifier: Modifier,
 ) {
     val type = LocalHainTypography.current
-    val locale = Locale.getDefault()
-    val time = NewsTime.label(open.item.published, now, ZoneId.systemDefault(), locale)
+    val time = NewsTime.label(open.item.published, now, ZoneId.systemDefault())
     val picture = article?.leadImage ?: open.item.imageUrl
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (picture != null && prefs.articleImages) {
