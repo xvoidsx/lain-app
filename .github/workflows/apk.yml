@@ -74,6 +74,17 @@ jobs:
             "${{ github.run_number }}" "$NAME" "$HEAD_SHA" "$(date -u +%Y-%m-%d)" "$CHANNEL" > out/version.json
           cat out/version.json
 
+      - name: Check native JNI symbols
+        run: |
+          # The JNI bridge binds by name: the Kotlin package is app.lain, so
+          # libhain_llm.so must export Java_app_lain_* and no Java_app_hain_*.
+          # A stale app.hain symbol used to crash the app right after the
+          # model download (UnsatisfiedLinkError on nativeInit).
+          unzip -p out/lain-*.apk lib/arm64-v8a/libhain_llm.so > /tmp/libhain_llm.so
+          nm -D /tmp/libhain_llm.so | grep -q "Java_app_lain_llm_internal_NativeLlm_nativeInit" || { echo "missing Java_app_lain_* JNI symbols"; exit 1; }
+          if nm -D /tmp/libhain_llm.so | grep -q "Java_app_hain_"; then echo "stale Java_app_hain_* JNI symbols in libhain_llm.so"; exit 1; fi
+          echo "JNI symbols OK: $(nm -D /tmp/libhain_llm.so | grep -c 'Java_app_lain_') Java_app_lain_* symbols, 0 Java_app_hain_*"
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
