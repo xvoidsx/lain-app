@@ -72,8 +72,7 @@ object ToolGuard {
      * T-271: the brain wrote only a call that was dropped (`remember` for a topic question) or nothing
      * at all: one line so the next try answers the user in plain words.
      */
-    fun answerHint(): String =
-        "Do not save anything and use no tool. Answer the user now, directly, in plain text."
+    fun answerHint(): String = "Do not save anything and use no tool. Answer the user now, directly, in plain text."
 
     /** [OWN] ask without a plain "look it up" (T-279). */
     private fun ownKnowledge(text: String) = OWN.containsMatchIn(text) && !LOOK_UP.containsMatchIn(text)

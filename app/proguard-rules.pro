@@ -13,16 +13,16 @@
 # ---------------------------------------------------------------------------------------------
 # JNI: the llama.cpp bridge (core-llm/src/main/cpp/hain_llm.cpp)
 # ---------------------------------------------------------------------------------------------
-# Native methods are bound by class and method name (Java_app_hain_llm_internal_NativeLlm_*).
+# Native methods are bound by class and method name (Java_app_lain_llm_internal_NativeLlm_*).
 -keepclasseswithmembernames,includedescriptorclasses class * {
     native <methods>;
 }
--keep class app.hain.llm.internal.NativeLlm { *; }
+-keep class app.lain.llm.internal.NativeLlm { *; }
 # C++ calls these back by name with GetMethodID: onToken([B)Z and onProgress(F)Z.
--keep interface app.hain.llm.internal.TokenCallback { *; }
--keep interface app.hain.llm.internal.LoadProgress { *; }
--keep class * implements app.hain.llm.internal.TokenCallback { *; }
--keep class * implements app.hain.llm.internal.LoadProgress { *; }
+-keep interface app.lain.llm.internal.TokenCallback { *; }
+-keep interface app.lain.llm.internal.LoadProgress { *; }
+-keep class * implements app.lain.llm.internal.TokenCallback { *; }
+-keep class * implements app.lain.llm.internal.LoadProgress { *; }
 
 # ---------------------------------------------------------------------------------------------
 # SQLCipher (net.zetetic:sqlcipher-android): its native library calls back into these classes.
@@ -35,7 +35,7 @@
 # Room: the generated *_Impl classes are created by name.
 # ---------------------------------------------------------------------------------------------
 -keep class * extends androidx.room.RoomDatabase { <init>(); }
--keep class app.hain.data.**_Impl { *; }
+-keep class app.lain.data.**_Impl { *; }
 -keep @androidx.room.Entity class * { *; }
 -keep @androidx.room.Dao interface * { *; }
 -dontwarn androidx.room.paging.**
@@ -43,15 +43,15 @@
 # ---------------------------------------------------------------------------------------------
 # kotlinx.serialization: generated serializers are looked up through the Companion.
 # ---------------------------------------------------------------------------------------------
--keepclassmembers @kotlinx.serialization.Serializable class app.hain.** {
+-keepclassmembers @kotlinx.serialization.Serializable class app.lain.** {
     *** Companion;
     *** INSTANCE;
     kotlinx.serialization.KSerializer serializer(...);
 }
--keepclasseswithmembers class app.hain.** {
+-keepclasseswithmembers class app.lain.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep,includedescriptorclasses class app.hain.**$$serializer { *; }
+-keep,includedescriptorclasses class app.lain.**$$serializer { *; }
 -dontnote kotlinx.serialization.**
 
 # ---------------------------------------------------------------------------------------------
@@ -61,7 +61,7 @@
 -keep class * extends androidx.work.ListenableWorker {
     <init>(android.content.Context, androidx.work.WorkerParameters);
 }
--keep class app.hain.models.internal.ModelDownloadWorker { *; }
+-keep class app.lain.models.internal.ModelDownloadWorker { *; }
 
 # ---------------------------------------------------------------------------------------------
 # Compose: libraries bring their rules; keep the runtime's debug names out of warnings.

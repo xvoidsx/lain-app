@@ -85,8 +85,8 @@ class RawToolTextEngineTest {
             assertEquals(0, remember.runs.size)
             assertEquals("Übe jeden Tag ein bisschen und erkläre dir Aufgaben selbst.", last.output.text)
             assertFalse(allText(updates).contains("remember"))
-            // the second try was told to answer directly
-            assertTrue(llm.lastPrompt.contains("answer the question directly"))
+            // the second try was told to answer directly (ToolGuard.answerHint)
+            assertTrue(llm.lastPrompt.contains("Answer the user now, directly"))
         }
 
     @Test

@@ -3,13 +3,13 @@
 #
 #   tools/ci/release_smoke.sh <release.apk> [<before.apk>] [<mapping.txt>]
 #
-# 1. Installs the minified release APK (app.hain) and starts it: the process must still live after a
+# 1. Installs the minified release APK (app.lain) and starts it: the process must still live after a
 #    few seconds and the crash log must stay empty (catches missing R8 keep rules at start).
 # 2. Checks that ProfileInstaller put the baseline profile in place (dump of the ART profile).
 # 3. Measures cold start ("am start -W", TotalTime, median of $RUNS) of
-#      before = <before.apk> (the nightly debug APK of main, app.hain.debug) and
+#      before = <before.apk> (the nightly debug APK of main, app.lain.debug) and
 #      after  = the release APK, each as installed and after "compile -m speed-profile".
-#    The before APK also proves the debug package app.hain.debug still installs and starts.
+#    The before APK also proves the debug package app.lain.debug still installs and starts.
 # Writes smoke/report.md (also shown in the job summary) and smoke/logcat.txt.
 set -uo pipefail
 
@@ -17,7 +17,7 @@ REL="$1"
 BEFORE="${2:-}"
 MAPPING="${3:-}"
 RUNS="${RUNS:-7}"
-ACTIVITY="app.hain.MainActivity"
+ACTIVITY="app.lain.MainActivity"
 OUT=smoke
 mkdir -p "$OUT"
 REPORT="$OUT/report.md"
@@ -85,15 +85,15 @@ if ! adb install -r "$REL" 2>&1 | tee -a "$OUT/install.txt" | grep -q Success; t
   log "- ❌ release APK did not install: $(tail -1 "$OUT/install.txt")"
   exit 1
 fi
-alive_check app.hain "Release APK (R8 + shrinkResources)"
+alive_check app.lain "Release APK (R8 + shrinkResources)"
 
 # ProfileInstaller writes the baseline profile a few seconds after the first start.
 sleep 6
 adb shell am broadcast -a androidx.profileinstaller.action.INSTALL_PROFILE \
-  -n app.hain/androidx.profileinstaller.ProfileInstallReceiver > /dev/null 2>&1 || true
+  -n app.lain/androidx.profileinstaller.ProfileInstallReceiver > /dev/null 2>&1 || true
 sleep 3
-adb shell cmd package dump-profiles app.hain > /dev/null 2>&1 || true
-adb shell cat /data/misc/profman/app.hain-primary.prof.txt 2>/dev/null | tr -d '\r' > "$OUT/art-profile.txt"
+adb shell cmd package dump-profiles app.lain > /dev/null 2>&1 || true
+adb shell cat /data/misc/profman/app.lain-primary.prof.txt 2>/dev/null | tr -d '\r' > "$OUT/art-profile.txt"
 # R8 renamed most classes: map them back with mapping.txt to count methods of Hain's own code
 COUNTS=$(python3 - "$OUT/art-profile.txt" "$MAPPING" <<'PY'
 import re, sys
@@ -111,7 +111,7 @@ for line in open(sys.argv[1]):
     m = re.match(r"^\s*\S+ ([\w$.]+)\.[\w$<>]+\(", line)
     if m:
         total += 1
-        own += names.get(m.group(1), m.group(1)).startswith("app.hain.")
+        own += names.get(m.group(1), m.group(1)).startswith("app.lain.")
 print(total, own)
 PY
 )
@@ -124,7 +124,7 @@ fi
 
 if [ -n "$BEFORE" ] && [ -f "$BEFORE" ]; then
   if adb install -r "$BEFORE" 2>&1 | tee -a "$OUT/install.txt" | grep -q Success; then
-    alive_check app.hain.debug "Debug APK of main (nightly)"
+    alive_check app.lain.debug "Debug APK of main (nightly)"
   else
     log "- ⚠️ before APK did not install: $(tail -1 "$OUT/install.txt")"
     BEFORE=""
@@ -137,21 +137,21 @@ log ""
 log "| Build | Median | Runs |"
 log "|---|---|---|"
 if [ -n "$BEFORE" ]; then
-  measure app.hain.debug "before · nightly debug APK of main, as installed"
+  measure app.lain.debug "before · nightly debug APK of main, as installed"
 fi
-measure app.hain "after · release APK (R8 + profile), as installed"
+measure app.lain "after · release APK (R8 + profile), as installed"
 if [ -n "$BEFORE" ]; then
-  compile_profile app.hain.debug
-  measure app.hain.debug "before · nightly debug APK, after compile -m speed-profile"
+  compile_profile app.lain.debug
+  measure app.lain.debug "before · nightly debug APK, after compile -m speed-profile"
 fi
-compile_profile app.hain
-measure app.hain "after · release APK, after compile -m speed-profile"
+compile_profile app.lain
+measure app.lain "after · release APK, after compile -m speed-profile"
 log ""
 log "The emulator runs on a shared CI machine; read the numbers as a trend, not as phone times."
 
-adb shell dumpsys package dexopt 2>/dev/null | tr -d '\r' | grep -A3 '\[app.hain' > "$OUT/dexopt.txt" || true
+adb shell dumpsys package dexopt 2>/dev/null | tr -d '\r' | grep -A3 '\[app.lain' > "$OUT/dexopt.txt" || true
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null || true
 
 # a last check that the release build is still alive after all the starts
-alive_check app.hain "Release APK after the measurements"
+alive_check app.lain "Release APK after the measurements"
 exit $FAIL

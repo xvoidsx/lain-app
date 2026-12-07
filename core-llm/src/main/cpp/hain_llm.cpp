@@ -56,7 +56,7 @@ bool onLoadProgress(float progress, void *data) {
 extern "C" {
 
 JNIEXPORT void JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeInit(JNIEnv *env, jobject, jstring nativeLibDir) {
+Java_app_lain_llm_internal_NativeLlm_nativeInit(JNIEnv *env, jobject, jstring nativeLibDir) {
     // brain and embedder (T-110) may both start first, on different threads: load the backends once
     std::lock_guard<std::mutex> lock(g_initLock);
     if (g_backendReady.load()) return;
@@ -71,7 +71,7 @@ Java_app_hain_llm_internal_NativeLlm_nativeInit(JNIEnv *env, jobject, jstring na
 // Loads the model with mmap (weights are paged in from the file, not copied); `progress` gets
 // onProgress(float 0..1) while the file is read.
 JNIEXPORT jlong JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeLoad(JNIEnv *env, jobject, jstring path, jint nCtx, jint nThreads,
+Java_app_lain_llm_internal_NativeLlm_nativeLoad(JNIEnv *env, jobject, jstring path, jint nCtx, jint nThreads,
                                                 jint nGpuLayers, jobject progress) {
     const double t0 = hain::nowMs();
     const char *cpath = env->GetStringUTFChars(path, nullptr);
@@ -111,7 +111,7 @@ Java_app_hain_llm_internal_NativeLlm_nativeLoad(JNIEnv *env, jobject, jstring pa
 }
 
 JNIEXPORT void JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeFree(JNIEnv *, jobject, jlong handle) {
+Java_app_lain_llm_internal_NativeLlm_nativeFree(JNIEnv *, jobject, jlong handle) {
     Session *s = session(handle);
     if (s == nullptr) return;
     llama_free(s->ctx);
@@ -120,7 +120,7 @@ Java_app_hain_llm_internal_NativeLlm_nativeFree(JNIEnv *, jobject, jlong handle)
 }
 
 JNIEXPORT jintArray JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeTokenize(JNIEnv *env, jobject, jlong handle, jstring text,
+Java_app_lain_llm_internal_NativeLlm_nativeTokenize(JNIEnv *env, jobject, jlong handle, jstring text,
                                                     jboolean addSpecial) {
     Session *s = session(handle);
     const char *ctext = env->GetStringUTFChars(text, nullptr);
@@ -133,13 +133,13 @@ Java_app_hain_llm_internal_NativeLlm_nativeTokenize(JNIEnv *env, jobject, jlong 
 
 // Sets (true) or clears (false) the stop flag. A set flag also aborts a running llama_decode.
 JNIEXPORT void JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeSetCancel(JNIEnv *, jobject, jlong handle, jboolean cancel) {
+Java_app_lain_llm_internal_NativeLlm_nativeSetCancel(JNIEnv *, jobject, jlong handle, jboolean cancel) {
     Session *s = session(handle);
     if (s != nullptr) s->cancel = cancel == JNI_TRUE;
 }
 
 JNIEXPORT void JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeKvReuse(JNIEnv *, jobject, jlong handle, jboolean enabled) {
+Java_app_lain_llm_internal_NativeLlm_nativeKvReuse(JNIEnv *, jobject, jlong handle, jboolean enabled) {
     Session *s = session(handle);
     if (s != nullptr) s->kvReuse = enabled;
 }
@@ -147,7 +147,7 @@ Java_app_hain_llm_internal_NativeLlm_nativeKvReuse(JNIEnv *, jobject, jlong hand
 // [loadMs, promptTokens, reusedTokens, prefillMs, genTokens, genMs, restoredMs] of the last calls;
 // restoredMs (T-242) is the time a snapshot from disk took, -1 when none was loaded.
 JNIEXPORT jfloatArray JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeStats(JNIEnv *env, jobject, jlong handle) {
+Java_app_lain_llm_internal_NativeLlm_nativeStats(JNIEnv *env, jobject, jlong handle) {
     Session *s = session(handle);
     jfloatArray out = env->NewFloatArray(7);
     if (s == nullptr) return out;
@@ -161,7 +161,7 @@ Java_app_hain_llm_internal_NativeLlm_nativeStats(JNIEnv *env, jobject, jlong han
 
 // T-242: folder for memory snapshots of the system prompt (created by the caller); null = off.
 JNIEXPORT void JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeSetStateDir(JNIEnv *env, jobject, jlong handle, jstring dir) {
+Java_app_lain_llm_internal_NativeLlm_nativeSetStateDir(JNIEnv *env, jobject, jlong handle, jstring dir) {
     Session *s = session(handle);
     if (s == nullptr) return;
     if (dir == nullptr) {
@@ -176,7 +176,7 @@ Java_app_hain_llm_internal_NativeLlm_nativeSetStateDir(JNIEnv *env, jobject, jlo
 
 // Reads a prompt prefix (e.g. the system prompt) into memory ahead of the first message.
 JNIEXPORT jboolean JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativePrefill(JNIEnv *env, jobject, jlong handle, jbyteArray promptUtf8,
+Java_app_lain_llm_internal_NativeLlm_nativePrefill(JNIEnv *env, jobject, jlong handle, jbyteArray promptUtf8,
                                                    jintArray cutBytes) {
     Session *s = session(handle);
     if (s == nullptr) return JNI_FALSE;
@@ -188,7 +188,7 @@ Java_app_hain_llm_internal_NativeLlm_nativePrefill(JNIEnv *env, jobject, jlong h
 // checkpoint helps the next turn. Text goes to cb.onToken(byte[]) only in complete UTF-8 sequences;
 // onToken returning false stops generation. The stop flag is not cleared here (see nativeSetCancel).
 JNIEXPORT jint JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeGenerate(JNIEnv *env, jobject, jlong handle, jbyteArray promptUtf8,
+Java_app_lain_llm_internal_NativeLlm_nativeGenerate(JNIEnv *env, jobject, jlong handle, jbyteArray promptUtf8,
                                                     jintArray cutBytes, jfloatArray params, jstring grammar,
                                                     jstring cardGrammar, jobject cb) {
     Session *s = session(handle);
@@ -224,7 +224,7 @@ Java_app_hain_llm_internal_NativeLlm_nativeGenerate(JNIEnv *env, jobject, jlong 
 
 // T-241: one GGUF metadata value (e.g. general.architecture) as UTF-8 bytes, or null.
 JNIEXPORT jbyteArray JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeMeta(JNIEnv *env, jobject, jlong handle, jstring key) {
+Java_app_lain_llm_internal_NativeLlm_nativeMeta(JNIEnv *env, jobject, jlong handle, jstring key) {
     Session *s = session(handle);
     if (s == nullptr) return nullptr;
     const char *ckey = env->GetStringUTFChars(key, nullptr);
@@ -240,7 +240,7 @@ Java_app_hain_llm_internal_NativeLlm_nativeMeta(JNIEnv *env, jobject, jlong hand
 
 // T-211: chat template stored in the GGUF (tokenizer.chat_template) as UTF-8 bytes, or null.
 JNIEXPORT jbyteArray JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeChatTemplate(JNIEnv *env, jobject, jlong handle) {
+Java_app_lain_llm_internal_NativeLlm_nativeChatTemplate(JNIEnv *env, jobject, jlong handle) {
     Session *s = session(handle);
     if (s == nullptr) return nullptr;
     const char *tmpl = llama_model_chat_template(s->model, nullptr);
@@ -254,7 +254,7 @@ Java_app_hain_llm_internal_NativeLlm_nativeChatTemplate(JNIEnv *env, jobject, jl
 // T-211: formats messages with llama.cpp's built-in template engine (own models in developer mode).
 // Returns UTF-8 bytes, or null when llama.cpp does not know the template.
 JNIEXPORT jbyteArray JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeApplyTemplate(JNIEnv *env, jobject, jbyteArray templateUtf8,
+Java_app_lain_llm_internal_NativeLlm_nativeApplyTemplate(JNIEnv *env, jobject, jbyteArray templateUtf8,
                                                          jobjectArray roles, jobjectArray contents,
                                                          jboolean addAssistant) {
     const std::string tmpl = bytesOf(env, templateUtf8);
@@ -290,7 +290,7 @@ Java_app_hain_llm_internal_NativeLlm_nativeApplyTemplate(JNIEnv *env, jobject, j
 
 // T-110: embedder (MEMORY.md §3). Its own small context next to the brain, loaded on demand.
 JNIEXPORT jlong JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeEmbedLoad(JNIEnv *env, jobject, jstring path, jint nCtx, jint nThreads) {
+Java_app_lain_llm_internal_NativeLlm_nativeEmbedLoad(JNIEnv *env, jobject, jstring path, jint nCtx, jint nThreads) {
     const double t0 = hain::nowMs();
     const char *cpath = env->GetStringUTFChars(path, nullptr);
     hain::EmbedSession *e = hain::embedLoad(cpath, nCtx, nThreads);
@@ -300,13 +300,13 @@ Java_app_hain_llm_internal_NativeLlm_nativeEmbedLoad(JNIEnv *env, jobject, jstri
 }
 
 JNIEXPORT void JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeEmbedFree(JNIEnv *, jobject, jlong handle) {
+Java_app_lain_llm_internal_NativeLlm_nativeEmbedFree(JNIEnv *, jobject, jlong handle) {
     hain::embedFree(reinterpret_cast<hain::EmbedSession *>(handle));
 }
 
 // The normalised vector of a UTF-8 text, or null when it failed.
 JNIEXPORT jfloatArray JNICALL
-Java_app_hain_llm_internal_NativeLlm_nativeEmbed(JNIEnv *env, jobject, jlong handle, jbyteArray textUtf8) {
+Java_app_lain_llm_internal_NativeLlm_nativeEmbed(JNIEnv *env, jobject, jlong handle, jbyteArray textUtf8) {
     auto *e = reinterpret_cast<hain::EmbedSession *>(handle);
     if (e == nullptr) return nullptr;
     std::vector<float> v = hain::embed(e, bytesOf(env, textUtf8));
