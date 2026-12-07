@@ -40,6 +40,15 @@ jobs:
       - name: String check (English-only)
         run: python3 tools/check_strings.py
 
+      # Rebrand guard: no stale app.hain reference may survive — the JNI
+      # names use underscores (Java_app_hain_...), which a dotted grep misses.
+      # (.github is excluded: this guard itself mentions the pattern.)
+      - name: Rebrand check (no app_hain)
+        run: |
+          if grep -rn "app_hain" --exclude-dir=build --exclude-dir=.git --exclude-dir=.github .; then
+            echo "stale app_hain reference found (see above)"; exit 1
+          fi
+
       # T-285: every runtime dependency, model and font has an entry on the open-source licences page,
       # and the assets in feature-settings are what tools/licenses/gen_licenses.py writes
       - name: Open-source licences check
