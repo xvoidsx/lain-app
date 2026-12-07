@@ -57,7 +57,7 @@ class EmptyAnswerTest {
             assertFalse(last.output.text.contains("We need"))
             // the retry is told to answer and does not think
             assertTrue(llm.fake.lastPrompt.endsWith("<think></think>"))
-            assertTrue(llm.fake.lastPrompt.contains("Antworte jetzt direkt dem Nutzer"))
+            assertTrue(llm.fake.lastPrompt.contains("answer the question directly"))
         }
 
     @Test

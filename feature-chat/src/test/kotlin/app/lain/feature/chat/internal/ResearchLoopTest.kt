@@ -115,7 +115,7 @@ class ResearchLoopTest {
             assertEquals("1/7", last.steps[3].detail)
             // the second search's pages carry the next source numbers, so [4] means the 4th chip
             assertTrue(llm.prompts[1].contains("\"n\":4"))
-            assertTrue(llm.prompts[1].contains("Gründliche Recherche"))
+            assertTrue(llm.prompts[1].contains("Thorough research"))
             // the time display runs while researching
             assertTrue(updates.any { it is TurnUpdate.Streaming && it.research?.budgetMs == 60_000L })
         }
@@ -144,7 +144,7 @@ class ResearchLoopTest {
             assertEquals("Antwort.", last.output.text)
             assertEquals(2, llm.prompts.size)
             assertFalse(llm.lastPrompt.contains("<tools>"))
-            assertTrue(llm.lastPrompt.contains("Die Recherche ist beendet"))
+            assertTrue(llm.lastPrompt.contains("The research is over"))
             assertEquals(1, tool.calls)
         }
 

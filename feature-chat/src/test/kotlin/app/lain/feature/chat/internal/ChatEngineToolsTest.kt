@@ -79,7 +79,7 @@ class ChatEngineToolsTest {
             assertEquals(0, weather.calls)
             assertEquals("Geh an den Rhein und in die Altstadt.", last.output.text)
             assertTrue(last.steps.isEmpty())
-            assertTrue(llm.prompts[1].contains("Die Frage braucht weather nicht."))
+            assertTrue(llm.prompts[1].contains("The question does not need weather."))
         }
 
     @Test

@@ -8,7 +8,7 @@ import org.junit.Test
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
-/** T-091: big, one-line suggestion pools in both languages, rotating three at a time. */
+/** T-091: big, one-line suggestion pool in English, rotating three at a time. */
 class SuggestionsTest {
     private fun pool(values: String): List<String> {
         val file =
@@ -31,7 +31,7 @@ class SuggestionsTest {
 
     @Test
     fun `at least 60 short one-line suggestions per language, all with a known icon`() {
-        listOf("values", "values-de").forEach { lang ->
+        listOf("values").forEach { lang ->
             val raw = pool(lang)
             assertTrue("$lang has ${raw.size}", raw.size >= 60)
             val parsed = parseSuggestions(raw.toTypedArray())

@@ -19,7 +19,7 @@ import org.robolectric.annotation.Config
  * list nor on the own-feeds page.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], qualifiers = "de")
+@Config(sdk = [35], qualifiers = "en")
 class NewsScreenTest {
     @get:Rule
     val compose = createComposeRule()
@@ -30,8 +30,8 @@ class NewsScreenTest {
     @Test fun threeModesAndNoToggles() {
         compose.setContent { HainTheme { NewsBody(NewsSamples.state(now), NewsActions(), now = now) } }
         compose.onNodeWithText("Standard").assertExists()
-        compose.onNodeWithText("Standard + eigene").assertExists()
-        compose.onNodeWithText("Nur eigene").assertExists()
+        compose.onNodeWithText("Standard + my feeds").assertExists()
+        compose.onNodeWithText("My feeds only").assertExists()
         compose.onAllNodes(toggles).assertCountEquals(0)
     }
 

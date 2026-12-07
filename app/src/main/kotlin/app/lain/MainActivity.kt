@@ -452,8 +452,7 @@ class MainActivity : FragmentActivity() {
         return Math.round(info.totalMem / BYTES_PER_GB).toInt()
     }
 
-    /** 2f: onboarding language step sets the app language (Android 13+) and the answer language. */
-    /** English only: the onboarding language step picks English, and so does this. */
+    /** 2f: onboarding language step sets the app language (Android 13+) and the answer language. English only: the step picks English, and so does this. */
     private fun pickLanguage() {
         lifecycleScope.launch {
             settingsRepository.setAnswerLanguage(AnswerLanguage.EN)

@@ -36,7 +36,6 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import app.lain.R
-import app.lain.ui.R as UiR
 import app.lain.common.api.SettingsRepository
 import app.lain.feature.chat.internal.Chat
 import app.lain.feature.chat.internal.ChatStore
@@ -46,6 +45,7 @@ import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
+import app.lain.ui.R as UiR
 
 /**
  * What the widget shows of your chats: the newest one (T-144). [title] is `null` while the app lock
