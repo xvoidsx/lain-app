@@ -74,7 +74,11 @@ class NewsRepositoryTest {
             val feed = NewsFeed("test", "Test", "https://example.org/rss", "en", category = "Fact check")
             val gate = FakeGate { GateResponse(200, rss) }
             val repo = NewsRepository(
-                gate, MemoryNewsStore(), listOf(feed), FeedParser { KXmlParser() }, clock = { now },
+                gate,
+                MemoryNewsStore(),
+                listOf(feed),
+                FeedParser { KXmlParser() },
+                clock = { now },
             )
             repo.refresh()
             assertEquals(listOf("Fact checked claim"), repo.items().map { it.title })
