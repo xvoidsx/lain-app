@@ -73,8 +73,8 @@ internal fun PimCanvas(
         if (shadowLift != null) {
             drawOval(
                 color = Color.Black.copy(alpha = SHADOW_ALPHA),
-                topLeft = Offset(w * 0.2f, h * 0.93f),
-                size = Size(w * 0.6f, h * 0.05f),
+                topLeft = Offset(w * SHADOW_LEFT_FRACTION, h * SHADOW_TOP_FRACTION),
+                size = Size(w * SHADOW_WIDTH_FRACTION, h * SHADOW_HEIGHT_FRACTION),
             )
         }
         withTransform({
@@ -269,6 +269,10 @@ private const val SHADOW_W = 44f
 private const val SHADOW_H = 5f
 private const val SHADOW_ALPHA = 0.07f
 private const val SHADOW_LIFT_FADE = 0.03f
+private const val SHADOW_LEFT_FRACTION = 0.2f
+private const val SHADOW_TOP_FRACTION = 0.93f
+private const val SHADOW_WIDTH_FRACTION = 0.6f
+private const val SHADOW_HEIGHT_FRACTION = 0.05f
 
 /** A still frame of [pose] for the screenshot frame tests. */
 @Composable

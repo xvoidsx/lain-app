@@ -58,7 +58,9 @@ class ToolGuardTest {
         val moved = listOf("I just moved to Bristol, any tips?")
         assertFalse(ToolGuard.fits("web_search", moved, "Bristol weather November 4 2026"))
         assertTrue(ToolGuard.fits("web_search", moved, "things to do in Bristol"))
-        assertTrue(ToolGuard.fits("web_search", listOf("Will it rain in Cologne tomorrow?"), "Cologne weather tomorrow"))
+        assertTrue(
+            ToolGuard.fits("web_search", listOf("Will it rain in Cologne tomorrow?"), "Cologne weather tomorrow"),
+        )
     }
 
     @Test
