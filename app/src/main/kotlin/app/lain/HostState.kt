@@ -36,7 +36,7 @@ class HostState : ViewModel() {
          * English only: the tool language is always "en" — "Automatisch" resolves to English and a
          * stored German setting resolves to English too. The parameters stay so call sites are stable.
          */
-        @Suppress("UnusedParameter", "UNUSED_PARAMETER")
+        @Suppress("UnusedParameter", "UNUSED_PARAMETER", "FunctionOnlyReturningConstant")
         fun toolLanguage(
             answerLanguage: AnswerLanguage,
             systemLanguage: String,

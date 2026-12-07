@@ -12,7 +12,8 @@ enum class ReplyLanguage(
     ;
 
     companion object {
-        /** English for every device language. */
+        /** English for every device language. The parameter stays so call sites are stable. */
+        @Suppress("UnusedParameter", "UNUSED_PARAMETER")
         fun fromLocale(locale: Locale): ReplyLanguage = EN
     }
 }
