@@ -108,6 +108,7 @@ class BrainChoiceTest {
     @Test
     fun sizeNamesFollowTheFileSize() {
         assertEquals(BrainSize.SMALL, BrainSize.of(1_049_615_680L))
+        assertEquals(BrainSize.SMALL, BrainSize.of(1_099_627_040L)) // saisei Q4_K_M (T-287)
         assertEquals(BrainSize.MEDIUM, BrainSize.of(2_500_000_000L))
         assertEquals(BrainSize.LARGE, BrainSize.of(5_000_000_000L))
     }
@@ -181,5 +182,24 @@ class BrainChoiceTest {
         assertEquals(omni, BrainChoice.active(catalogWithOmni, null) { it == omni })
         // both on the phone, nothing picked: the default
         assertEquals(std, BrainChoice.active(catalogWithOmni, null) { it == omni || it == std })
+    }
+
+    // ---- T-287: saisei (abliterated) is the default; stock LFM3 kept, no forced swap
+
+    private val saisei = brain("saisei-abliterated-q4_k_m", 1_099_627_040L, 4, isDefault = true)
+    private val stock = brain("lfm3-1.7b-qad-q4_0", 1_049_615_680L, 4)
+    private val catalogWithSaisei = listOf(saisei, stock, omni, janStrong)
+
+    @Test
+    fun freshInstallsGetSaiseiAndExistingStockInstallsKeepStock() {
+        // nothing on the phone yet: onboarding fetches the default (saisei-abliterated)
+        assertEquals(saisei, BrainChoice.active(catalogWithSaisei, null) { false })
+        // stock already on the phone, saisei not downloaded: stock stays in use, no forced swap
+        assertEquals(stock, BrainChoice.active(catalogWithSaisei, null) { it == stock })
+        assertEquals(stock, BrainChoice.active(catalogWithSaisei, "lfm3-1.7b-qad-q4_0") { true })
+        // saisei downloaded too, nothing picked: the new default
+        assertEquals(saisei, BrainChoice.active(catalogWithSaisei, null) { it == saisei || it == stock })
+        // recommended on a normal phone: saisei, never the optional Omni
+        assertEquals(saisei, BrainChoice.recommended(catalogWithSaisei, phone(6)))
     }
 }

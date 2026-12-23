@@ -303,6 +303,15 @@
      "texts": [
       "apache-2.0.txt"
      ]
+    },
+    {
+     "name": "saisei (LFM3-1.7B Heretic-Abliterated)",
+     "version": "Q4_K_M · rev 33c8ddc",
+     "licence": "LFM Open License v1.0",
+     "url": "https://huggingface.co/xxvoidsxx/LFM3-1.7B-Heretic-Abliterated-GGUF",
+     "texts": [
+      "lfm-1.0.txt"
+     ]
     }
    ]
   },

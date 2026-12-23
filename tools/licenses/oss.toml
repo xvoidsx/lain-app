@@ -291,6 +291,16 @@ gradle = ["pdfbox-android"]
 
 [[entry]]
 group = "models"
+name = "saisei (LFM3-1.7B Heretic-Abliterated)"
+version = "Q4_K_M · rev 33c8ddc"
+licence = "LFM Open License v1.0"
+url = "https://huggingface.co/xxvoidsxx/LFM3-1.7B-Heretic-Abliterated-GGUF"
+texts = ["lfm-1.0.txt"]
+md = "saisei (LFM3-1.7B Heretic-Abliterated)"
+catalog = ["saisei-abliterated-q4_k_m"]
+
+[[entry]]
+group = "models"
 name = "LFM3-1.7B"
 version = "Q4_0 (QAD)"
 licence = "LFM Open License v1.0"

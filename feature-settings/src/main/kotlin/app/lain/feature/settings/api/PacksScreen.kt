@@ -463,7 +463,9 @@ private fun packDescription(pack: ModelInfo): Int? =
         // T-261: one or two honest sentences per pack: what it brings and when it is worth it
         pack.kind == ModelInfo.KIND_BRAIN && pack.isStrong -> R.string.packs_brain_strong_desc
         pack.kind == ModelInfo.KIND_BRAIN && pack.isOptional -> R.string.packs_brain_optional_desc
-        pack.kind == ModelInfo.KIND_BRAIN -> R.string.packs_brain_desc
+        // T-287: the default brain (saisei-abliterated) vs the stock LFM3 kept beside it
+        pack.kind == ModelInfo.KIND_BRAIN && pack.isDefault -> R.string.packs_brain_desc
+        pack.kind == ModelInfo.KIND_BRAIN -> R.string.packs_brain_stock_desc
         pack.kind == "stt" -> R.string.packs_stt_desc
         else -> null
     }

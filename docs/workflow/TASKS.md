@@ -1680,3 +1680,9 @@ Status values: `todo` · `doing (<model>)` · `review` · `done` · `blocked: <w
 - type: `docs` · size: `XS` · lane: `B`
 - do: README (Tabelle, „Neu in 0.1.10.10“, Lizenz-Absatz), Website EN + /de (Karte „Open-Source-Lizenzen“, FAQ), LICENSES.md (neue Zeilen + Hinweis auf oss.toml), STATUS, TASKS, HANDOFF_LOG, PR-Text mit Testanleitung.
 - check: `tools/check_strings.py`, CI
+
+### T-287 · saisei (abliterated) as the default brain
+
+- type: `feat` · size: `S` · lane: `B` · status: `done`
+- do: catalog default brain = `saisei-abliterated-q4_k_m` (xxvoidsxx/LFM3-1.7B-Heretic-Abliterated-GGUF Q4_K_M, desktop parity, pinned rev 33c8ddc5aadde06e2409729ad69da63facac1619, size 1099627040, sha256 b145feb7fcc28fd0b4d0c2ef10a0f9ba4cbde17920ef2eb717afc8e8c6209e25, LFM Open License v1.0) for all users (Raven's call 23.12.2026); stock LFM3 1.7B kept offered with `default: false`; no forced swap on existing installs (picked/installed brain stays). Honest pack copy (what abliterated means), new `packs_brain_stock_desc`, licences entry via oss.toml + gen_licenses.py, LICENSES.md row, versionName lain-test3. English-only strings (check_strings.py; no values-de in this repo).
+- check: `CatalogParserTest`, `BrainChoiceTest`, `OssLicensesTest`, `gen_licenses.py --check`, `check_strings.py`, CI + APK workflows; Pixel bench open (fresh download, chat/tools/Gründlich, tok/s, German)

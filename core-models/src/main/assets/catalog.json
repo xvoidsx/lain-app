@@ -2,6 +2,32 @@
   "version": 1,
   "models": [
     {
+      "id": "saisei-abliterated-q4_k_m",
+      "name": "saisei (abliterated)",
+      "kind": "brain",
+      "lang": [
+        "de",
+        "en",
+        "fr",
+        "es",
+        "it",
+        "pt",
+        "nl",
+        "pl"
+      ],
+      "files": [
+        {
+          "url": "https://huggingface.co/xxvoidsxx/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/33c8ddc5aadde06e2409729ad69da63facac1619/LFM3-1.7B-Heretic-Abliterated-Q4_K_M.gguf",
+          "sha256": "b145feb7fcc28fd0b4d0c2ef10a0f9ba4cbde17920ef2eb717afc8e8c6209e25",
+          "size": 1099627040
+        }
+      ],
+      "min_ram_gb": 4,
+      "licence": "LFM Open License v1.0",
+      "licence_url": "https://huggingface.co/xxvoidsxx/LFM3-1.7B-Heretic-Abliterated-GGUF/blob/33c8ddc5aadde06e2409729ad69da63facac1619/LICENSE",
+      "default": true
+    },
+    {
       "id": "lfm3-1.7b-qad-q4_0",
       "name": "LFM3 1.7B",
       "kind": "brain",
@@ -25,7 +51,7 @@
       "min_ram_gb": 4,
       "licence": "LFM Open License v1.0",
       "licence_url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/blob/main/LICENSE",
-      "default": true
+      "default": false
     },
     {
       "id": "lfm3-omni-2b-q4_0",
@@ -178,7 +204,16 @@
       "id": "lfm2.5-embedding-350m-q4_0",
       "name": "LFM2.5 Embedding 350M",
       "kind": "embed",
-      "lang": ["de", "en", "fr", "es", "it", "pt", "nl", "pl"],
+      "lang": [
+        "de",
+        "en",
+        "fr",
+        "es",
+        "it",
+        "pt",
+        "nl",
+        "pl"
+      ],
       "files": [
         {
           "url": "https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M-GGUF/resolve/main/LFM2.5-Embedding-350M-Q4_0.gguf",

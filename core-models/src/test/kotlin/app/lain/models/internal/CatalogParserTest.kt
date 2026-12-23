@@ -12,12 +12,24 @@ class CatalogParserTest {
         val models = CatalogParser.parse(File("src/main/assets/catalog.json").readText())
         val brains = models.filter { it.kind == "brain" && it.isDefault }
         assertEquals(1, brains.size)
-        // T-270: LFM3 1.7B (QAD Q4_0) is the default brain again, sha256 checked against the download
+        // T-287: saisei (abliterated LFM3 1.7B, Q4_K_M, desktop parity) is the default brain
+        // for everyone; pinned revision, sha256 checked against the download
+        assertEquals("saisei-abliterated-q4_k_m", brains.single().id)
         val file = brains.single().files.single()
-        assertEquals("LFM3-1.7B-QAD-Q4_0.gguf", file.fileName)
-        assertEquals(1_049_615_680L, file.size)
-        assertEquals("43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452", file.sha256)
+        assertEquals("LFM3-1.7B-Heretic-Abliterated-Q4_K_M.gguf", file.fileName)
+        assertEquals(1_099_627_040L, file.size)
+        assertEquals("b145feb7fcc28fd0b4d0c2ef10a0f9ba4cbde17920ef2eb717afc8e8c6209e25", file.sha256)
+        assertTrue(
+            file.url.contains(
+                "/xxvoidsxx/LFM3-1.7B-Heretic-Abliterated-GGUF/resolve/" +
+                    "33c8ddc5aadde06e2409729ad69da63facac1619/",
+            ),
+        )
         assertEquals("LFM Open License v1.0", brains.single().licence)
+        // stock LFM3 1.7B stays offered for posterity, no longer the default
+        val stock = models.single { it.id == "lfm3-1.7b-qad-q4_0" }
+        assertTrue(!stock.isDefault)
+        assertEquals("LFM3-1.7B-QAD-Q4_0.gguf", stock.files.single().fileName)
     }
 
     @Test
@@ -35,7 +47,7 @@ class CatalogParserTest {
 
     @Test
     fun bundledCatalogHasTheStrongBrainAsOptionalPack() {
-        // T-240: Jan-v3.5-4B Q4_K_M (ADR-24), pinned revision, not the default (LFM3 stays standard)
+        // T-240: Jan-v3.5-4B Q4_K_M (ADR-24), pinned revision, not the default (saisei stays standard)
         val models = CatalogParser.parse(File("src/main/assets/catalog.json").readText())
         val strong = models.single { it.kind == "brain" && it.isStrong }
         assertEquals("Jan-v3.5-4B-Q4_K_M.gguf", strong.files.single().fileName)

@@ -35,7 +35,7 @@ data class ModelInfo(
 
     /**
      * T-270: an optional brain (LFM3-Omni 2B): always offered as a download, never recommended or
-     * picked by itself; LFM3 1.7B stays the default brain.
+     * picked by itself; since T-287 saisei (abliterated) is the default brain.
      */
     val isOptional: Boolean get() = tier == TIER_OPTIONAL
 
@@ -49,7 +49,7 @@ data class ModelInfo(
         /** The pack "Suche nach Bedeutung" for the memory (T-110, MEMORY.md §3). */
         const val KIND_EMBED = "embed"
 
-        /** T-240: brain for every phone (LFM3 1.7B, again the default since T-270). */
+        /** T-240: brain for every phone (since T-287: saisei-abliterated default, stock LFM3 1.7B kept). */
         const val TIER_STANDARD = "standard"
 
         /** T-240: optional bigger brain, offered only on phones with enough memory. */

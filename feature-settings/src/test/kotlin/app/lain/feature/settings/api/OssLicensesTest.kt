@@ -46,6 +46,7 @@ class OssLicensesTest {
     fun theNamedModelsAndEngineAreListed() {
         fun group(g: OssGroup) = catalog.groups.first { it.first == g }.second
         val models = group(OssGroup.MODELS).associateBy { it.name }
+        assertEquals("LFM Open License v1.0", models.getValue("saisei (LFM3-1.7B Heretic-Abliterated)").licence)
         assertEquals("LFM Open License v1.0", models.getValue("LFM3-1.7B").licence)
         assertEquals("LFM Open License v1.0", models.getValue("LFM3-Omni-2B").licence)
         assertEquals("Apache-2.0", models.getValue("Jan-v3.5-4B").licence)
